@@ -26,10 +26,13 @@ Every season has a folder, and in it every episode has one: Episode 0.1 is in
 You need Python 3.10 or newer, and git. From the repository's folder:
 
 ```bash
-python3 -m venv .venv                  # a Python of its own for the course
+python3 -m venv .venv                  # a Python of its own for the course; on Windows: py -m venv .venv
 source .venv/bin/activate              # on Windows: .venv\Scripts\activate
 pip install -e software                # NumPy, SciPy, SymPy, Matplotlib and the course's own code
 ```
+
+On Windows, type these lines in the Command Prompt: PowerShell may refuse the second one. On Ubuntu or Debian, first
+install the parts of Python that come separately: `sudo apt install python3-venv python3-tk`.
 
 Some things need more, and they say so when it is missing:
 
@@ -83,7 +86,8 @@ software/
 
 - **The code from the video is easy to find.** It is always `video_code.py` (a second listing:
   `video_code_<name>.py`), and it is what the screen shows, line by line. What the video leaves
-  out, such as a print, is marked `(not on screen)`.
+  out, such as a print, is marked `(not on screen)`. Where the video draws a part of a second
+  listing as a picture, the episode's page says so.
 - **The math's names.** Variables are named like the math, in every language of the course:
   `x_d`, `k_p`, `eta`, `dt`.
 - **Real time.** Code that stands for a robot's control loop keeps real time behind

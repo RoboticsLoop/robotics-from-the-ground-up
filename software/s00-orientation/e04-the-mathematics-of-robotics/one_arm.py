@@ -63,7 +63,8 @@ def run(q1, q2, L1, L2, noise, speed, x_t, y_t, N, seed):
     U, S, Vt = np.linalg.svd(J)
     Sigma_p = np.radians(noise) ** 2 * J @ J.T
     samples = fk(q + np.radians(noise) * np.random.default_rng(seed).normal(size=(N, 2)), L1, L2)[1]
-    reach = np.array([L1 + L2 - d for d in (0.5, 0.2, 0.1, 0.05, 0.01, 0.001)])     # towards the straight arm
+    reach = np.array([L1 + L2 - d for d in (0.5, 0.2, 0.1, 0.05, 0.01, 0.001)])     # towards the straight arm,
+    reach = reach[reach > abs(L1 - L2) + 1e-3]                                      # from outside of the folded one
     out = []
     for r in reach:
         a = ik(r, 0.0, L1, L2)
@@ -78,14 +79,16 @@ def run(q1, q2, L1, L2, noise, speed, x_t, y_t, N, seed):
 
 def axes(Sigma):
     """The half axes of a covariance's one-sigma ellipse, the long one first."""
-    return np.sqrt(np.linalg.eigvalsh(Sigma))[::-1]
+    return np.sqrt(np.linalg.eigvalsh(Sigma).clip(0))[::-1]                         # 0 may come out as -1e-19
 
 
 def report(r, p):
+    det = round(np.linalg.det(r["J"]), 3) + 0.0, round(p.L1 * p.L2 * np.sin(r["q"][1]), 3) + 0.0                # no -0.000
+    condition = f"{r['S'][0] / r['S'][1]:.1f}" if r["S"][1] > 1e-12 * r["S"][0] else "infinite"
     print(f"q = ({p.q1:g}, {p.q2:g}) deg puts the hand at ({r['p'][0]:.3f}, {r['p'][1]:.3f}) m")
     print(f"J = [[{r['J'][0, 0]:.3f}, {r['J'][0, 1]:.3f}], [{r['J'][1, 0]:.3f}, {r['J'][1, 1]:.3f}]] m,   det J = "
-          f"{np.linalg.det(r['J']):.3f} = L1 L2 sin(q2) = {p.L1 * p.L2 * np.sin(r['q'][1]):.3f}")
-    print(f"singular values {r['S'][0]:.3f} and {r['S'][1]:.3f} m, condition number {r['S'][0] / r['S'][1]:.1f}")
+          f"{det[0]:.3f} = L1 L2 sin(q2) = {det[1]:.3f}")
+    print(f"singular values {r['S'][0]:.3f} and {r['S'][1]:.3f} m, condition number {condition}")
     a, b = 1000 * axes(r["Sigma_p"]), 1000 * axes(r["Sigma_mc"])
     print(f"{p.noise:g} deg of noise in each joint: {a[0]:.1f} x {a[1]:.1f} mm at the hand (J Sigma J^T), "
           f"{b[0]:.1f} x {b[1]:.1f} mm ({p.N} samples)\n")
@@ -113,8 +116,7 @@ def plot(fig, r, p):
     ax[1].set_title("J = U S V^T")
     ax[1].legend(fontsize=7, loc="lower left")
     ax[2].plot(*(1000 * (r["samples"][:3000] - r["p"])).T, ".", color=pl.MEASURED, ms=2, alpha=0.5)
-    L = np.linalg.cholesky(r["Sigma_p"])
-    ax[2].plot(*(2000 * L @ circle), color=pl.COMMAND, label="J Sigma J^T, 2 sigma")
+    ax[2].plot(*(2000 * np.radians(p.noise) * r["J"] @ circle), color=pl.COMMAND, label="J Sigma J^T, 2 sigma")
     ax[2].set_title(f"{p.noise:g} deg of noise, at the hand [mm]")
     ax[2].legend(fontsize=7)
     for a in ax:

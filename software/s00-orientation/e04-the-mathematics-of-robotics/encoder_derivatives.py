@@ -75,7 +75,7 @@ def report(r, p):
     print(f"one count is {1000 * r['q'] / p.dt:.1f} mm/s of velocity and {r['q'] / p.dt ** 2:.2f} m/s^2 of "
           f"acceleration: each difference divides by dt, so the noise grows {1 / p.dt:.0f} times, twice")
     if p.window > 1:
-        print(f"the average is {(p.window - 1) * p.dt / 2 * 1000:.0f} ms late")
+        print(f"the average is {(min(p.window, r['t'].size) - 1) * p.dt / 2 * 1000:.0f} ms late")
     print(f"accelerometer integrated twice (bias {p.accel_bias:g} m/s^2, noise {p.accel_noise:g} m/s^2): "
           f"position off by {1000 * abs(r['x_int'][-1] - r['x'][-1]):.0f} mm after {r['t'][-1]:g} s "
           f"(bias alone: {1000 * 0.5 * p.accel_bias * r['t'][-1] ** 2:.0f} mm)")

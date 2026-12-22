@@ -50,9 +50,9 @@ def ticks_to_within(tol, e0, r):
 
 
 def run(x_d, k_p, eta, dt, t_end, noise, seed, realtime=None):
-    start = time.monotonic()
+    start = time.perf_counter()
     t, x, y, u = loop(x_d, k_p, eta, dt, t_end, noise, seed, realtime=realtime)
-    took = time.monotonic() - start
+    took = time.perf_counter() - start
     _, x_open, _, _ = loop(x_d, k_p, eta, dt, t_end, open_loop=True)
     return {"t": t, "x": x, "y": y, "u": u, "x_open": x_open, "r": 1 - eta * k_p * dt, "took": took}
 
@@ -64,15 +64,17 @@ def verdict(r):
         return "overshoots, then settles"
     if r == 1:
         return "no correction: the error stays"
+    if abs(r + 1) < 1e-9:
+        return "jumps from one side to the other forever, neither closer nor farther"
     return "UNSTABLE"
 
 
 def report(res, p):
     r, t, x, u = res["r"], res["t"], res["x"], res["u"]
     print(f"r = 1 - eta*K_p*dt = 1 - {p.eta}*{p.k_p}*{p.dt} = {r:.4f}  ->  {verdict(r)}")
-    if abs(r) < 1:
+    if abs(r) < 1 - 1e-9:
         k = ticks_to_within(0.01, e0=p.x_d, r=r)
-        print(f"error below 1 cm after {k} ticks = {k * p.dt:.2f} s")
+        print(f"error below 1 cm after {k} ticks = {k * p.dt:.2f} s" + (", if the sensor had no noise" if p.noise > 0 else ""))
     if p.realtime:
         due = len(t) * p.dt
         print(f"in real time ({p.realtime}): {len(t)} passes took {res['took']:.3f} s; the clock's ticks end at {due:.3f} s "

@@ -29,6 +29,9 @@ ROBOTS = {r.name: r for r in CAST + ALSO}
 def run(robot, m, N, J, f, nonholonomic, motors):
     if robot == "custom":
         mech = Mechanism("custom", m, N, [f] * J, motors, nonholonomic=nonholonomic)
+        if nonholonomic > max(dof(mech), 0):
+            raise SystemExit(f"{nonholonomic} nonholonomic constraints are too many: each takes away one direction to move "
+                             f"in, and this mechanism has {max(dof(mech), 0)}")
         mech.pushes = min(motors, max(directions(mech), 0))        # more motors than directions push in no new one
     else:
         mech = ROBOTS[robot]
@@ -37,6 +40,8 @@ def run(robot, m, N, J, f, nonholonomic, motors):
 
 
 def reading(res):
+    if res["directions"] <= 0:
+        return "it can't move"
     return res["actuation"] + (", and nonholonomic" if res["mech"].nonholonomic else "")
 
 
@@ -53,6 +58,9 @@ def report(res, p):
     if r.nonholonomic:
         print(f"nonholonomic constraints: {r.nonholonomic}, such as wheels that can't slip sideways: at any instant it can "
               f"move in {res['dof']} - {r.nonholonomic} = {free} direction{'s' * (free != 1)}")
+    if not free:
+        print("no direction is left: it can't move")
+        return
     print(f"motors: {r.motors}, pushing it in {n} of the {free} direction{'s' * (free != 1)} it can move in: {reading(res)}")
 
 
@@ -64,14 +72,15 @@ def plot(fig, res, p):
     names = [r.name for r in rows]
     x = range(len(rows))
     ax.bar([i - 0.27 for i in x], [dof(r) for r in rows], 0.27, color=pl.STATE, label="degrees of freedom")
-    ax.bar(x, [directions(r) for r in rows], 0.27, color=pl.MEASURED, label="directions it can move in at any instant")
+    ax.bar(x, [max(directions(r), 0) for r in rows], 0.27, color=pl.MEASURED, label="directions it can move in at any instant")
     ax.bar([i + 0.27 for i in x], [pushes(r) for r in rows], 0.27, color=pl.COMMAND,
            label="directions its motors push it in")
     chosen = names.index(res["mech"].name)
     ax.axvspan(chosen - 0.5, chosen + 0.5, color=pl.TARGET, alpha=0.12)
     ax.set_xticks(list(x), names, rotation=35, ha="right")
     ax.set_ylabel("count")
-    ax.set_title(f"{res['mech'].name}: {res['dof']} degrees of freedom, {reading(res)}")
+    hint = "" if p.robot == "custom" else "   (to build your own, choose custom)"
+    ax.set_title(f"{res['mech'].name}: {res['dof']} degree{'' if res['dof'] == 1 else 's'} of freedom, {reading(res)}{hint}")
     ax.legend()
 
 

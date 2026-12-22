@@ -41,19 +41,22 @@ In Jupyter, `import script` and then `script.EXPERIMENT.show("--dt 1.5")` runs o
 `script.EXPERIMENT.interact()` gives the sliders (with ipywidgets installed).
 
 Flags use the names of the math (--k_p, --x_d, --dt), as the code does. An optional verify(r, p)
-checks the default run's numbers (the ones the video shows) and runs with --check.
+checks the default run's numbers (the ones the video shows) and runs with --check. For settings that
+can't work together, run() raises SystemExit("why"): the reason is shown, in the slider window too.
 """
 
 from __future__ import annotations
 
 import argparse
 import inspect
+import math
 import os
 import shlex
 import sys
 import tempfile
 import time
 from dataclasses import dataclass, field
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import Any, Callable, Sequence
 
@@ -85,6 +88,25 @@ class Param:
         if isinstance(self.default, float):
             return float
         return str
+
+    @property
+    def grid(self) -> float:
+        """The step of the slider. A slider with a step stops only at lo, lo + step, lo + 2 step, ..., and the default
+        has to be one of these stops, or the slider starts beside it. So: this setting's own step if that holds,
+        else the largest 1, 2 or 5 times a power of ten that allows it, with 100 stops or more."""
+        whole = self.kind is int
+        top = self.step or (1 if whole else (self.hi - self.lo) / 100)
+        powers = range(math.ceil(math.log10(top)), -1 if whole else -10, -1)
+        rounds = [r for e in powers for m in (5, 2, 1) if (r := float(f"{m}e{e}")) <= top * (1 + 1e-9)]
+        for step in ([self.step] if self.step else []) + rounds:
+            stops = (self.default - self.lo) / step
+            if abs(stops - round(stops)) < 1e-6:
+                return int(step) if whole else step
+        return top
+
+    def clean(self, value: float) -> float:
+        """What a slider means by 0.7999999999999999: 0.8."""
+        return int(round(value)) if self.kind is int else float(f"{value:.12g}")
 
 
 @dataclass
@@ -183,9 +205,19 @@ class Experiment:
         if args.save:
             fig.savefig(args.save, dpi=120)
             print(f"figure saved to {args.save}")
-        if args.plot:
+        if args.plot and self._window():
             import matplotlib.pyplot as plt
             plt.show()
+
+    @staticmethod
+    def _window() -> bool:
+        """Can Matplotlib open a window on this computer? If not, say what helps."""
+        import matplotlib
+        if matplotlib.get_backend().lower() != "agg":
+            return True
+        print("Matplotlib can't open a window here. --save figure.png puts the figure in a file. On Linux a window "
+              "needs Tk; on Ubuntu, for example: sudo apt install python3-tk")
+        return False
 
     def available(self) -> bool:
         missing = []
@@ -244,8 +276,9 @@ class Experiment:
         return 1 if failures else 0
 
     # ------------------------------------------------------------------ notebooks
-    def show(self, flags: str = "") -> Any:
-        """Run one case and show its numbers and figure inline (Jupyter) or in a window."""
+    def show(self, flags: str = "") -> None:
+        """Run one case and show its numbers and figure inline (Jupyter) or in a window. It returns nothing, because
+        Jupyter would write it all out below the figure; run() gives the results themselves."""
         p = self.settings(flags)
         if self.realtime:
             p.realtime = None
@@ -256,7 +289,6 @@ class Experiment:
             import matplotlib.pyplot as plt
             self._figure(result, p, interactive=True)
             plt.show()
-        return result
 
     def interact(self) -> None:
         """Sliders in Jupyter (needs ipywidgets); without it, the default case."""
@@ -274,19 +306,26 @@ class Experiment:
             elif q.kind is bool:
                 controls[q.name] = w.Checkbox(value=q.default, description=q.name)
             elif q.lo is not None and q.hi is not None and q.kind is int:
-                controls[q.name] = w.IntSlider(value=q.default, min=int(q.lo), max=int(q.hi),
-                                               step=int(q.step or 1), description=q.name)
+                controls[q.name] = w.IntSlider(value=q.default, min=int(q.lo), max=int(q.hi), step=q.grid,
+                                               description=q.name)
             elif q.lo is not None and q.hi is not None:
-                controls[q.name] = w.FloatSlider(value=q.default, min=q.lo, max=q.hi,
-                                                 step=q.step or (q.hi - q.lo) / 200, description=q.name)
+                digits = max(0, *(-Decimal(repr(float(v))).normalize().as_tuple().exponent for v in (q.lo, q.grid)))
+                controls[q.name] = w.FloatSlider(value=q.default, min=q.lo, max=q.hi, step=q.grid,
+                                                 readout_format=f".{min(digits, 6)}f", description=q.name)
 
         def update(**changed):
             p = self.settings()
-            for k, v in changed.items():
-                setattr(p, k, v)
+            for q in self.params:
+                if q.name in changed:
+                    v = changed[q.name]
+                    setattr(p, q.name, q.clean(v) if q.kind in (int, float) and not q.choices else v)
             if self.realtime:
                 p.realtime = None
-            result = self._call(p)
+            try:
+                result = self._call(p)
+            except SystemExit as e:                           # settings that can't work: say why, and go on
+                print(e)
+                return
             if self.report:
                 self.report(result, p)
             if self.plot:
@@ -306,6 +345,8 @@ class Experiment:
         if not self.plot:
             print("this experiment has no figure to show")
             return
+        if not self._window():
+            return
         movable = [q for q in self.params if q.lo is not None and q.hi is not None
                    and q.kind in (int, float) and not q.choices]
         toggles = [q for q in self.params if q.kind is bool]
@@ -324,7 +365,7 @@ class Experiment:
 
         def redraw(_=None):
             for q, s in zip(movable, sliders):
-                setattr(p, q.name, int(round(s.val)) if q.kind is int else float(s.val))
+                setattr(p, q.name, q.clean(s.val))
             if checks is not None:
                 for q, on in zip(toggles, checks.get_status()):
                     setattr(p, q.name, on)
@@ -334,17 +375,19 @@ class Experiment:
             top.clear()
             try:
                 self.plot(top, self._call(p), p)
-            except Exception as e:  # noqa: BLE001 - a bad setting shows a message, not a crash
+            except (Exception, SystemExit) as e:  # noqa: BLE001 - a bad setting shows a message, not a crash
+                top.clear()
                 ax = top.add_subplot()
                 ax.axis("off")
-                ax.text(0.5, 0.5, f"{type(e).__name__}: {e}", ha="center", va="center", wrap=True)
+                text = str(e) if isinstance(e, SystemExit) else f"{type(e).__name__}: {e}"
+                ax.text(0.5, 0.5, text, ha="center", va="center", wrap=True)
             fig.canvas.draw_idle()
 
         y = 1.0 - 0.1 / h_ctrl
         for q in movable:
             y -= row / h_ctrl
             ax = bottom.add_axes((0.24, y + 0.2 * row / h_ctrl, 0.56, 0.6 * row / h_ctrl))
-            step = q.step if q.step is not None else (1 if q.kind is int else None)
+            step = q.grid if q.step or q.kind is int else None     # None: it stops anywhere
             unit = f" [{q.unit}]" if q.unit else ""
             s = Slider(ax, f"{q.name}{unit}", q.lo, q.hi, valinit=getattr(p, q.name), valstep=step)
             s.on_changed(redraw)

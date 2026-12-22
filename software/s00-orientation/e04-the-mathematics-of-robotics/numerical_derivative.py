@@ -8,6 +8,8 @@ c = 2 pi / cpr, which scatter around the angle by about c / sqrt(12). With readi
     q_ddot ~ (q(t + h) - 2 q(t) + q(t - h)) / h^2      error  h^2 / 12 |q''''|  and noise  sqrt(6) sigma / h^2
 
 The first error shrinks with the step, the second one grows: there is a best step, and it isn't zero.
+
+The joint is fastest halfway, at 15/8 turn / T, and its acceleration is at most 10/sqrt(3) turn / T^2.
 """
 
 import numpy as np
@@ -47,15 +49,24 @@ def errors(h, turn, T, cpr, exact=False):
 def run(turn, T, cpr, h):
     d = np.radians(turn)
     t = np.arange(0.0, T + h / 2, h)
+    if len(t) < 3:
+        raise SystemExit(f"only {len(t)} readings of a move of {T:g} s: an acceleration needs three, so take a smaller step h")
     q, v, a = move(t, d, T)
     y = encoder(q, cpr)
     v_h, a_h = differences(y, h)
-    steps = np.geomspace(1e-3, T / 8, 60)
+    steps = np.geomspace(T / 2000, T / 8, 60)
     sweep = np.degrees([errors(s, d, T, cpr) for s in steps])
     exact = np.degrees([errors(s, d, T, cpr, exact=True) for s in steps])
     return {"t": t, "q": q, "v": v, "a": a, "y": y, "v_h": v_h, "a_h": a_h, "rms": np.degrees(errors(h, d, T, cpr)),
-            "peak_v": np.degrees(np.abs(v).max()), "peak_a": np.degrees(np.abs(a).max()), "steps": steps, "sweep": sweep, "exact": exact,
-            "best_v": steps[sweep[:, 1].argmin()], "best_a": steps[sweep[:, 2].argmin()]}
+            "peak_v": 15 / 8 * turn / T, "peak_a": 10 / np.sqrt(3) * turn / T**2, "steps": steps, "sweep": sweep, "exact": exact,
+            "best_v": sweep[:, 1].argmin(), "best_a": sweep[:, 2].argmin()}
+
+
+def best_step(r, k):
+    """The step number k of the sweep in words: at an end of the sweep, the best one may lie beyond it."""
+    word = "less than" if k == 0 else "more than" if k == len(r["steps"]) - 1 else "about"
+    ms = 1000 * r["steps"][k]
+    return f"{word} {ms:.0f} ms" if ms >= 2 else f"{word} {ms:.2g} ms"
 
 
 def report(r, p):
@@ -64,8 +75,8 @@ def report(r, p):
     print(f"RMS error of the angle         {r['rms'][0]:8.3f} deg")
     print(f"RMS error of the speed         {r['rms'][1]:8.2f} deg/s")
     print(f"RMS error of the acceleration  {r['rms'][2]:8.0f} deg/s^2\n")
-    print(f"best step for the speed: about {1000 * r['best_v']:.0f} ms ({r['sweep'][:, 1].min():.2f} deg/s off); "
-          f"for the acceleration: about {1000 * r['best_a']:.0f} ms ({r['sweep'][:, 2].min():.0f} deg/s^2 off)")
+    print(f"best step for the speed: {best_step(r, r['best_v'])} ({r['sweep'][:, 1].min():.2f} deg/s off); "
+          f"for the acceleration: {best_step(r, r['best_a'])} ({r['sweep'][:, 2].min():.0f} deg/s^2 off)")
 
 
 def plot(fig, r, p):

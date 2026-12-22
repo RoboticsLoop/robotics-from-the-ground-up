@@ -95,10 +95,11 @@ def run(theta0, L, g, c, noise, bias, N, dt, t_end, tol, seed):
 
 
 def amplitude_after(t_late, L, c, theta0, g=G):
-    """The last turning point of the robot's swing before t_late [deg]."""
+    """The last turning point of the robot's swing before t_late [deg]. With so much friction that it only sinks
+    back and never turns, the angle that is left."""
     th = np.abs(np.degrees(simulate(L, c, theta0, np.linspace(0.0, t_late, 30001), g)))
     tops = np.flatnonzero((th[1:-1] >= th[:-2]) & (th[1:-1] >= th[2:])) + 1
-    return th[tops[-1]] if tops.size else th[0]
+    return th[tops[-1]] if tops.size else th[-1]
 
 
 def report(r, p):
@@ -116,8 +117,11 @@ def report(r, p):
     print(f"the first {p.t_end:g} s, measurement minus model: {r['rms']:.2f} deg (RMS), against {p.noise:g} deg of noise")
     print(f"  neighbours in this residual are alike by {r['alike']:.2f}: noise alone gives about 0, a pattern "
           f"about 1")
-    print(f"after half a minute, friction has shrunk the robot's swing from {p.theta0:g} to {r['after_30_s']:.1f} deg; "
-          f"the model knows no friction")
+    if p.c > 0:
+        print(f"after half a minute, friction has shrunk the robot's swing from {p.theta0:g} to {r['after_30_s']:.1f} deg; "
+              f"the model knows no friction")
+    else:
+        print(f"after half a minute, the robot still swings to {r['after_30_s']:.1f} deg: without friction nothing shrinks it")
 
 
 def plot(fig, r, p):
@@ -126,7 +130,7 @@ def plot(fig, r, p):
     ax[0].plot(r["t"], r["model"], "--", color=pl.MODEL, label="simple model")
     ax[0].set_ylabel("angle [deg]")
     ax[0].set_title(f"released from {p.theta0:g} deg")
-    ax[0].set_ylim(top=1.45 * p.theta0)                     # room for the legend above the curves
+    ax[0].set_ylim(top=1.45 * max(p.theta0, np.max(r["y"] - p.bias)))    # room for the legend above the curves
     ax[0].legend(loc="upper right", ncols=2, fontsize=8)
     ax[1].plot(r["t"], r["residual"], ".", ms=3, color=pl.TARGET)
     ax[1].axhspan(-2 * p.noise, 2 * p.noise, color=pl.MEASURED, alpha=0.2, label="noise alone (2 sigma)")

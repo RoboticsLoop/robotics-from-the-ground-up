@@ -31,10 +31,13 @@ You need Python 3.10 or newer, and git. In a terminal:
 ```bash
 git clone https://github.com/RoboticsLoop/robotics-from-the-ground-up.git
 cd robotics-from-the-ground-up
-python3 -m venv .venv                  # a Python of its own for the course
+python3 -m venv .venv                  # a Python of its own for the course; on Windows: py -m venv .venv
 source .venv/bin/activate              # on Windows: .venv\Scripts\activate
 pip install -e software                # NumPy, SciPy, SymPy, Matplotlib and the course's own code
 ```
+
+On Windows, type these lines in the Command Prompt: PowerShell may refuse the second one. On Ubuntu or Debian, first
+install the parts of Python that come separately: `sudo apt install python3-venv python3-tk`.
 
 Then run the code from the first video:
 

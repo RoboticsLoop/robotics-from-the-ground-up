@@ -1,4 +1,5 @@
-"""Episode 0.2, the code from the video: count an encoder's steps from its two signals, A and B."""
+"""Episode 0.2, the code from the video: count an encoder's steps from its two signals, A and B. The video shows the three
+lines inside the loop, and draws the table as a picture, with the states in the order 00, 10, 11, 01."""
 
 # --- not on screen: the disc turns 8 states forward, then 3 backward ---
 forward = [(1, 0), (1, 1), (0, 1), (0, 0)]

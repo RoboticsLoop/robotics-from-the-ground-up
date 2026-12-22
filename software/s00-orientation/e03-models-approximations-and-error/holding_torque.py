@@ -48,8 +48,8 @@ def report(t, p):
     print(f"  = at the joint                                         {t['joint']:8.3f} N m")
     print(f"  / gearbox efficiency {p.eta:g}                              {t['gearbox']:8.3f} N m")
     print(f"  x safety factor {p.safety:g}                                   {t['total']:8.3f} N m")
-    print(f"\nthrough a {p.n:g}:1 gearbox, the motor's own shaft needs {t['motor']:.4f} N m "
-          f"({t['total'] / t['load']:.1f} times the first estimate)" if t["load"] > 0 else "")
+    times = f" ({t['total'] / t['load']:.1f} times the first estimate)" if t["load"] > 1e-6 else ""
+    print(f"\nthrough a {p.n:g}:1 gearbox, the motor's own shaft needs {t['motor']:.4f} N m{times}")
 
 
 def plot(fig, t, p):

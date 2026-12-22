@@ -15,8 +15,6 @@ for k in range(4000):
         print(f"{(k + 1) * dt:.1f} s   real {theta * 180 / pi:6.1f} deg   model {theta_m * 180 / pi:6.1f} deg")  # (not on screen)
 
 # Change a number and run it again:
-#   theta = 10 * pi / 180 and theta_m = 10 * pi / 180
-#         a small swing: the two stay within half a degree
-#   theta = 120 * pi / 180 and theta_m = 120 * pi / 180
-#         a large one: they soon have nothing in common
+#   theta = theta_m = 10 * pi / 180     a small swing: the two stay within half a degree
+#   theta = theta_m = 120 * pi / 180    a large one: they soon have nothing in common
 #   L = 4.0    four times as long: both swing at half the speed, and drift apart later

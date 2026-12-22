@@ -1,4 +1,5 @@
-"""Episode 0.3, the code from the video: the torque that holds 1 kg at 0.5 m, and what a real motor needs."""
+"""Episode 0.3, the code from the video: its worked task as a program, the torque that holds 1 kg at 0.5 m and what a
+real motor needs. The video shows it as a formula and a chart, with the same numbers."""
 
 m, r, g = 1.0, 0.5, 9.81                    # [kg], [m], [m/s^2]
 m_arm, alpha = 0.3, 5.0                     # the arm [kg], its acceleration [rad/s^2]

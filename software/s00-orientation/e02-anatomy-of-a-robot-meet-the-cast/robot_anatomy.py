@@ -311,7 +311,8 @@ def main():
     else:
         if a.runs:
             falls = [s for s in range(1, a.runs + 1)
-                     if simulate(a.minutes, s, cliff=not a.no_cliff, layout=a.layout)["fell_at"] is not None]
+                     if simulate(a.minutes, s, cliff=not a.no_cliff, layout=a.layout, start=STARTS[a.start])["fell_at"]
+                     is not None]
             print(f"{a.layout} layout, {a.runs} runs of {a.minutes:g} min: fell in {len(falls)} "
                   f"(seeds {falls})")
         else:

@@ -41,20 +41,26 @@ def trips(N, p_crowd, slow_crowd, slow_quiet, d_crowd, d_quiet, v_slow, v_fast, 
     return z, x, d, y
 
 
+def share(y):
+    """The share of collisions among some trips; nan if there is no such trip."""
+    return y.mean() if len(y) else np.nan
+
+
 def seen(z, x, y):
     """P(y=1 | x) for x = slow, fast."""
-    return np.array([y[x == k].mean() for k in (SLOW, FAST)])
+    return np.array([share(y[x == k]) for k in (SLOW, FAST)])
 
 
 def by_crowd(z, x, y):
     """P(y=1 | x, z): rows quiet, crowded; columns slow, fast."""
-    return np.array([[y[(z == c) & (x == k)].mean() for k in (SLOW, FAST)] for c in (QUIET, CROWD)])
+    return np.array([[share(y[(z == c) & (x == k)]) for k in (SLOW, FAST)] for c in (QUIET, CROWD)])
 
 
 def adjusted(z, x, y):
-    """P(y=1 | do(x)) by the adjustment formula."""
+    """P(y=1 | do(x)) by the adjustment formula, over the crowds that occur. It needs trips at both speeds in each of
+    them; nan if there are none."""
     pz = np.array([np.mean(z == QUIET), np.mean(z == CROWD)])
-    return pz @ by_crowd(z, x, y)
+    return np.where(pz[:, None] > 0, pz[:, None] * by_crowd(z, x, y), 0.0).sum(axis=0)
 
 
 def exact(p_crowd, slow_crowd, slow_quiet, d_crowd, d_quiet, v_slow, v_fast, t_r, a):
@@ -77,7 +83,8 @@ def run(N, p_crowd, slow_crowd, slow_quiet, d_crowd, d_quiet, v_slow, v_fast, t_
 
 
 def report(r, p):
-    pc = lambda v: f"slow {100 * v[SLOW]:5.1f} %   fast {100 * v[FAST]:5.1f} %"
+    one = lambda x: f"{'-':>7}" if np.isnan(x) else f"{100 * x:5.1f} %"
+    pc = lambda v: f"slow {one(v[SLOW])}   fast {one(v[FAST])}"
     print(f"collisions in {p.N} trips")
     print(f"  as logged                P(y | x)      {pc(r['seen'])}")
     print(f"  only the quiet trips     P(y | x, z)   {pc(r['by_crowd'][QUIET])}")
@@ -85,10 +92,14 @@ def report(r, p):
     print(f"  adjusted for the crowd   P(y | do(x))  {pc(r['adjusted'])}")
     print(f"  a coin sets the speed    P(y | x)      {pc(r['coin'])}")
     print(f"  the model's own truth    P(y | do(x))  {pc(r['exact'][2])}\n")
+    if np.isnan(r["by_crowd"]).any():
+        print("-: these logs hold no such trip" + (", and the adjustment needs trips at both speeds in every crowd"
+                                                   if np.isnan(r["adjusted"]).any() else "") + "\n")
     print(f"one trip again: somebody steps out 0.80 m ahead. Fast, the robot needs {r['stop'][1]:.2f} m to stop: "
           f"{'a collision' if r['stop'][1] > 0.8 else 'no collision'}.")
-    print(f"Slow, it would have needed {r['stop'][0]:.2f} m: "
-          f"{'a collision as well' if r['stop'][0] > 0.8 else f'no collision, with {0.8 - r['stop'][0]:.2f} m to spare'}.")
+    slow = r["stop"][0]
+    outcome = "a collision as well" if slow > 0.8 else f"no collision, with {0.8 - slow:.2f} m to spare"
+    print(f"Slow, it would have needed {slow:.2f} m: {outcome}.")
 
 
 def plot(fig, r, p):

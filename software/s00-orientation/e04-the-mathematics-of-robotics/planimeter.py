@@ -8,6 +8,9 @@ both links return to where they began, and
 
     area = L2 * (how far the wheel has rolled)
 
+With the pole inside the curve both links make a full turn on the way, and the wheel misses the same area every
+time: the circle of zero roll, pi (L1^2 + L2^2 - 2 L2 w) for a wheel w from the elbow, has to be added.
+
 It is Green's theorem,  closed integral of F . dr = double integral of (dF_y/dx - dF_x/dy) dA:  what the
 wheel measures is the integral around the curve of a field F whose curl is 1 / L2 everywhere.
 """
@@ -52,12 +55,16 @@ def shoelace(P):
 def run(shape, x, y, size, L1, L2, wheel, n):
     P = outline(shape, x, y, size, n)
     s = rolled(P, L1, L2, wheel)
-    return {"P": P, "s": s, "area": shoelace(P), "E": angles(P, L1, L2)[2]}
+    a, _, E = angles(P, L1, L2)
+    inside = abs(a[-1] - a[0]) > np.pi                                   # the pole arm has made a full turn
+    return {"P": P, "s": s, "area": shoelace(P), "E": E, "zero": np.pi * (L1**2 + L2**2 - 2 * L2 * wheel) if inside else 0.0}
 
 
 def report(r, p):
     print(f"the wheel has rolled {r['s'][-1]:.4f} m around the {p.shape}")
     print(f"L2 times that:         {p.L2 * r['s'][-1]:.4f} m^2")
+    if r["zero"]:
+        print(f"the pole is inside, so add the circle of zero roll, {r['zero']:.4f} m^2:  {p.L2 * r['s'][-1] + r['zero']:.4f} m^2")
     print(f"the area, calculated:  {r['area']:.4f} m^2")
 
 
@@ -70,7 +77,8 @@ def plot(fig, r, p):
     ax[0].set_aspect("equal")
     ax[0].set_title("trace the outline once")
     ax[1].plot(np.linspace(0, 1, len(r["s"])), p.L2 * r["s"], color=pl.MEASURED, label="L2 x roll of the wheel")
-    ax[1].axhline(r["area"], color=pl.TARGET, ls="--", label="area")
+    ax[1].axhline(r["area"] - r["zero"], color=pl.TARGET, ls="--",
+                  label="area" if not r["zero"] else "area, less the circle of zero roll")
     ax[1].set_xlabel("share of the way around")
     ax[1].set_ylabel("[m^2]")
     ax[1].legend(fontsize=8)
@@ -80,6 +88,8 @@ def verify(r, p):
     assert abs(p.L2 * r["s"][-1] - r["area"]) < 1e-5
     for w in (0.0, 0.2, 0.7):                                             # wherever the wheel sits on the link
         assert abs(p.L2 * rolled(r["P"], p.L1, p.L2, w)[-1] - r["area"]) < 1e-5
+        around = run("circle", 0.1, 0.0, 0.8, p.L1, p.L2, w, 4000)        # and with the pole inside the curve
+        assert around["zero"] and abs(p.L2 * around["s"][-1] + around["zero"] - around["area"]) < 1e-5
 
 
 EXPERIMENT = Experiment(

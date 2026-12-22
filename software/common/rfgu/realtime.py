@@ -11,11 +11,14 @@ tick of a monotonic clock instead, so its own run time never stretches the tick:
         clock.wait()                    # wait for tick k + 1
 
 Clock.late reports how far behind the clock the loop is, in seconds.
+
+On Windows with Python 3.10, sleep() itself is coarse: it wakes up only every 16 ms or so. The loop still
+keeps pace with the clock, but single ticks come unevenly. From Python 3.11 on they are even there too.
 """
 
 from __future__ import annotations
 
-import time
+import time                    # perf_counter never jumps, and on Windows it is finer than monotonic
 
 
 class Clock:
@@ -24,18 +27,18 @@ class Clock:
             raise ValueError("mode is None, 'clock' or 'sleep'")
         self.dt = dt
         self.mode = mode
-        self.start = time.monotonic()
+        self.start = time.perf_counter()
         self.k = 0
 
     def wait(self) -> None:
         """End of a pass: wait for the next tick (clock), or for dt (sleep), or not at all (None)."""
         self.k += 1
         if self.mode == "clock":
-            time.sleep(max(0.0, self.start + self.k * self.dt - time.monotonic()))
+            time.sleep(max(0.0, self.start + self.k * self.dt - time.perf_counter()))
         elif self.mode == "sleep":
             time.sleep(self.dt)
 
     @property
     def late(self) -> float:
         """Seconds behind the clock's last tick (negative: early)."""
-        return time.monotonic() - (self.start + self.k * self.dt)
+        return time.perf_counter() - (self.start + self.k * self.dt)

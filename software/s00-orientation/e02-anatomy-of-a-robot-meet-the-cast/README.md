@@ -36,7 +36,7 @@ Change it in the file and run it again:
 |---|---|
 | `n_ticks = 1200` | one minute is enough to see it meet a wall, the sofa and the stairs |
 
-[`video_code_encoder.py`](video_code_encoder.py): count an encoder's steps from its two signals, A and B.
+[`video_code_encoder.py`](video_code_encoder.py): count an encoder's steps from its two signals, A and B. The video shows the three lines inside the loop, and draws the table as a picture, with the states in the order 00, 10, 11, 01.
 
 ```python
 E = 0                       # both bits changed: it missed a state, an error

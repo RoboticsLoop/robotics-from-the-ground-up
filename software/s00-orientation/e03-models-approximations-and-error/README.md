@@ -37,11 +37,11 @@ Change it in the file and run it again:
 
 | Change | What happens |
 |---|---|
-| `theta = 10 * pi / 180 and theta_m = 10 * pi / 180` | a small swing: the two stay within half a degree |
-| `theta = 120 * pi / 180 and theta_m = 120 * pi / 180` | a large one: they soon have nothing in common |
+| `theta = theta_m = 10 * pi / 180` | a small swing: the two stay within half a degree |
+| `theta = theta_m = 120 * pi / 180` | a large one: they soon have nothing in common |
 | `L = 4.0` | four times as long: both swing at half the speed, and drift apart later |
 
-[`video_code_torque.py`](video_code_torque.py): the torque that holds 1 kg at 0.5 m, and what a real motor needs.
+[`video_code_torque.py`](video_code_torque.py): its worked task as a program, the torque that holds 1 kg at 0.5 m and what a real motor needs. The video shows it as a formula and a chart, with the same numbers.
 
 ```python
 m, r, g = 1.0, 0.5, 9.81                    # [kg], [m], [m/s^2]

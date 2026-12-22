@@ -13,8 +13,8 @@ command the motor:
     feedback alone        tau = k_p (phi_d - phi)
     both                  tau = m g r + k_p (phi_d - phi)
 
-Where each comes to rest (phi'' = phi' = 0) is where the torque balances the weight. The model does
-most of the work; feedback corrects what the model got wrong. Season 6 (Control) explains how to
+Where each comes to rest (phi'' = phi' = 0) is where the torque balances the weight, and bisection finds
+that angle. The model does most of the work; feedback corrects what the model got wrong. Season 6 (Control) explains how to
 choose k_p, and what else a feedback loop needs.
 """
 
@@ -38,16 +38,29 @@ def arm(m, r, m_arm, k_p, b, t, model, feedback):
         tau = model * m * G * r + feedback * k_p * (0.0 - phi)
         return [w, (tau - weight * np.cos(phi) - b * w) / inertia]
 
-    return solve_ivp(f, (0.0, t[-1]), [0.0, 0.0], t_eval=t, rtol=1e-9, atol=1e-11).y[0]
+    return solve_ivp(f, (0.0, t[-1]), [0.0, 0.0], method="LSODA", t_eval=t, rtol=1e-9, atol=1e-11).y[0]
+
+
+def balance(m, r, m_arm, k_p, model, feedback):
+    """The angle [rad] where the arm comes to rest: starting from level, it sinks until the torque holds its weight."""
+    low, high = -np.pi / 2, 0.0                                         # hanging down, level
+    for _ in range(60):
+        phi = (low + high) / 2
+        if model * m * G * r + feedback * k_p * (0.0 - phi) < (m * r + m_arm * r / 2) * G * np.cos(phi):
+            high = phi                                                  # too little torque here: it sinks further
+        else:
+            low = phi
+    return phi
 
 
 def run(m, r, m_arm, k_p, b, t_end):
+    if m == 0 and m_arm == 0:
+        raise SystemExit("nothing to hold: give the load or the arm a mass")
     t = np.linspace(0.0, t_end, int(round(t_end / 0.01)) + 1)
-    late = np.array([0.0, 60.0])                                        # long after everything has settled
     out = {"t": t, "phi": {}, "rest": {}}
     for name, (model, feedback) in CASES.items():
         out["phi"][name] = np.degrees(arm(m, r, m_arm, k_p, b, t, model, feedback))
-        out["rest"][name] = np.degrees(arm(m, r, m_arm, k_p, b, late, model, feedback)[-1])
+        out["rest"][name] = np.degrees(balance(m, r, m_arm, k_p, model, feedback))
     return out
 
 
@@ -70,9 +83,11 @@ def plot(fig, r, p):
 
 
 def verify(r, p):
-    """The numbers of the video: 30, 8 and 1 deg low."""
+    """The numbers of the video: 30, 8 and 1 deg low. The simulated arm comes to rest at the same angles."""
     for name, rest in (("the model alone", -29.6), ("feedback alone", -8.0), ("both", -1.05)):
         assert abs(r["rest"][name] - rest) < 0.05, (name, r["rest"][name])
+        late = arm(p.m, p.r, p.m_arm, p.k_p, p.b, np.array([0.0, 60.0]), *CASES[name])[-1]
+        assert abs(np.degrees(late) - r["rest"][name]) < 1e-3, (name, np.degrees(late))
 
 
 EXPERIMENT = Experiment(

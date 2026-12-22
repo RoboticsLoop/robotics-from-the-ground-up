@@ -2,6 +2,9 @@
 
 *What is inside a robot arm, a vacuum robot and a quadrotor?*
 
+Your first time here? [Set up the code](../../../README.md#set-up) once, for all the episodes. The commands
+on this page run in this episode's folder, `software/s00-orientation/e02-anatomy-of-a-robot-meet-the-cast`.
+
 ## The code from the video
 
 [`video_code.py`](video_code.py): a vacuum robot's loop, 20 times per second, with no map.
@@ -98,31 +101,31 @@ and call it underactuated.
 
 The numbers of the episode:
 
-```bash
-python robot_anatomy.py cast                    # the cast: dof, directions it can move in, motors, actuation
-python robot_anatomy.py vacuum                  # 10 simulated minutes: bumps, cliffs, coverage
-python robot_anatomy.py vacuum --no-cliff       # the cliff sensors are blind: watch it fall
-python robot_anatomy.py vacuum --no-cliff --start stairs   # the same, starting in front of the stairs
-python robot_anatomy.py vacuum --layout wide --seed 7 --minutes 30   # the first sensor layout: a fall
-python robot_anatomy.py vacuum --layout wide --runs 40 --minutes 30  # how often: 5 falls in 40 runs  # slow
-python robot_anatomy.py vacuum --runs 200 --minutes 30               # the final layout: none in 200  # slow
-python robot_anatomy.py vacuum --realtime       # sleeps dt every tick, like the robot (10 real minutes)  # slow
-```
+| Command | What you get |
+|---|---|
+| `python robot_anatomy.py cast` | the cast: dof, directions it can move in, motors, actuation |
+| `python robot_anatomy.py vacuum` | 10 simulated minutes: bumps, cliffs, coverage |
+| `python robot_anatomy.py vacuum --no-cliff` | the cliff sensors are blind: watch it fall |
+| `python robot_anatomy.py vacuum --no-cliff --start stairs` | the same, starting in front of the stairs |
+| `python robot_anatomy.py vacuum --layout wide --seed 7 --minutes 30` | the first sensor layout: a fall |
+| `python robot_anatomy.py vacuum --layout wide --runs 40 --minutes 30` | how often: 5 falls in 40 runs (slow) |
+| `python robot_anatomy.py vacuum --runs 200 --minutes 30` | the final layout: none in 200 (slow) |
+| `python robot_anatomy.py vacuum --realtime` | sleeps dt every tick, like the robot (10 real minutes, slow) |
 
 The experiments, with sliders:
 
-```bash
-python explore_dof.py            # the episode's numbers
-python explore_dof.py --plot     # the same, with its figure
-python explore_dof.py --sliders  # move the settings and watch the result change
-python explore_dof.py --tries    # the things to try below
-python explore_dof.py --help     # every setting, with its unit and default
-python explore_vacuum.py            # the episode's numbers
-python explore_vacuum.py --plot     # the same, with its figure
-python explore_vacuum.py --sliders  # move the settings and watch the result change
-python explore_vacuum.py --tries    # the things to try below
-python explore_vacuum.py --help     # every setting, with its unit and default
-```
+| Command | What you get |
+|---|---|
+| `python explore_dof.py` | the episode's numbers |
+| `python explore_dof.py --plot` | the same, with its figure |
+| `python explore_dof.py --sliders` | move the settings and watch the result change |
+| `python explore_dof.py --tries` | the things to try below |
+| `python explore_dof.py --help` | every setting, with its unit and default |
+| `python explore_vacuum.py` | the episode's numbers |
+| `python explore_vacuum.py --plot` | the same, with its figure |
+| `python explore_vacuum.py --sliders` | move the settings and watch the result change |
+| `python explore_vacuum.py --tries` | the things to try below |
+| `python explore_vacuum.py --help` | every setting, with its unit and default |
 
 ## Things to try
 

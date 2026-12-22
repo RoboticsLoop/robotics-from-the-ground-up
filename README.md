@@ -36,18 +36,32 @@ Two maps of what robotics is built on, to print and to mark, with a small drawin
 
 ## Set up
 
-You need Python 3.10 or newer, and git. In a terminal:
+You do this once, for all the episodes. You need [Python](https://www.python.org/downloads/) 3.10 or newer and
+[git](https://git-scm.com/downloads). On Ubuntu or Debian, two parts of Python come separately:
+`sudo apt install python3-venv python3-tk`.
+
+On a Mac or on Linux, paste this into a terminal:
 
 ```bash
 git clone https://github.com/RoboticsLoop/robotics-from-the-ground-up.git
 cd robotics-from-the-ground-up
-python3 -m venv .venv                  # a Python of its own for the course; on Windows: py -m venv .venv
-source .venv/bin/activate              # on Windows: .venv\Scripts\activate
-pip install -e software                # NumPy, SciPy, SymPy, Matplotlib and the course's own code
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e software
 ```
 
-On Windows, type these lines in the Command Prompt: PowerShell may refuse the second one. On Ubuntu or Debian, first
-install the parts of Python that come separately: `sudo apt install python3-venv python3-tk`.
+On Windows, paste this into the Command Prompt (PowerShell may refuse the fourth line):
+
+```bat
+git clone https://github.com/RoboticsLoop/robotics-from-the-ground-up.git
+cd robotics-from-the-ground-up
+py -m venv .venv
+.venv\Scripts\activate
+pip install -e software
+```
+
+Now the course has a Python of its own, in the folder `.venv`, with NumPy, SciPy, SymPy, Matplotlib and the course's
+own code. In a new terminal, only the second and the fourth line are needed again.
 
 Then run the code from the first video:
 

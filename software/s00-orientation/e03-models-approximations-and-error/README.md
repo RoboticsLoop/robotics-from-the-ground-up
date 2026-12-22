@@ -2,6 +2,9 @@
 
 *If every model is wrong, how can engineers trust them?*
 
+Your first time here? [Set up the code](../../../README.md#set-up) once, for all the episodes. The commands
+on this page run in this episode's folder, `software/s00-orientation/e03-models-approximations-and-error`.
+
 ## The code from the video
 
 [`video_code.py`](video_code.py): a pendulum and its small-angle model drift apart.
@@ -91,23 +94,23 @@ shrink at all; only a calibration removes it.
 
 ## Run them
 
-```bash
-python holding_torque.py            # the episode's numbers
-python holding_torque.py --plot     # the same, with its figure
-python holding_torque.py --sliders  # move the settings and watch the result change
-python holding_torque.py --tries    # the things to try below
-python holding_torque.py --help     # every setting, with its unit and default
-python pendulum_model.py            # the episode's numbers
-python pendulum_model.py --plot     # the same, with its figure
-python pendulum_model.py --sliders  # move the settings and watch the result change
-python pendulum_model.py --tries    # the things to try below
-python pendulum_model.py --help     # every setting, with its unit and default
-python wrong_model_feedback.py            # the episode's numbers
-python wrong_model_feedback.py --plot     # the same, with its figure
-python wrong_model_feedback.py --sliders  # move the settings and watch the result change
-python wrong_model_feedback.py --tries    # the things to try below
-python wrong_model_feedback.py --help     # every setting, with its unit and default
-```
+| Command | What you get |
+|---|---|
+| `python holding_torque.py` | the episode's numbers |
+| `python holding_torque.py --plot` | the same, with its figure |
+| `python holding_torque.py --sliders` | move the settings and watch the result change |
+| `python holding_torque.py --tries` | the things to try below |
+| `python holding_torque.py --help` | every setting, with its unit and default |
+| `python pendulum_model.py` | the episode's numbers |
+| `python pendulum_model.py --plot` | the same, with its figure |
+| `python pendulum_model.py --sliders` | move the settings and watch the result change |
+| `python pendulum_model.py --tries` | the things to try below |
+| `python pendulum_model.py --help` | every setting, with its unit and default |
+| `python wrong_model_feedback.py` | the episode's numbers |
+| `python wrong_model_feedback.py --plot` | the same, with its figure |
+| `python wrong_model_feedback.py --sliders` | move the settings and watch the result change |
+| `python wrong_model_feedback.py --tries` | the things to try below |
+| `python wrong_model_feedback.py --help` | every setting, with its unit and default |
 
 ## Things to try
 

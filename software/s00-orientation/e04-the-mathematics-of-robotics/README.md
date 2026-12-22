@@ -7,6 +7,9 @@ learn it by yourself. This folder has the code behind the pictures, a problem pe
 the books, courses and tutorials for the rest. Don't get discouraged if something looks hard: it's a normal part of the
 process, and it's how you get to design robots, and the way they should think.
 
+Your first time here? [Set up the code](../../../README.md#set-up) once, for all the episodes. The commands
+on this page run in this episode's folder, `software/s00-orientation/e04-the-mathematics-of-robotics`.
+
 ## The code from the video
 
 [`video_code.py`](video_code.py): one arm, one Jacobian, and the fields that use it.
@@ -66,33 +69,33 @@ area on its boundary, and a robot whose records say the opposite of the truth.
 
 ## Run them
 
-```bash
-python delivery_logs.py            # the episode's numbers
-python delivery_logs.py --plot     # the same, with its figure
-python delivery_logs.py --sliders  # move the settings and watch the result change
-python delivery_logs.py --tries    # the things to try below
-python delivery_logs.py --help     # every setting, with its unit and default
-python encoder_derivatives.py            # the episode's numbers
-python encoder_derivatives.py --plot     # the same, with its figure
-python encoder_derivatives.py --sliders  # move the settings and watch the result change
-python encoder_derivatives.py --tries    # the things to try below
-python encoder_derivatives.py --help     # every setting, with its unit and default
-python numerical_derivative.py            # the episode's numbers
-python numerical_derivative.py --plot     # the same, with its figure
-python numerical_derivative.py --sliders  # move the settings and watch the result change
-python numerical_derivative.py --tries    # the things to try below
-python numerical_derivative.py --help     # every setting, with its unit and default
-python one_arm.py            # the episode's numbers
-python one_arm.py --plot     # the same, with its figure
-python one_arm.py --sliders  # move the settings and watch the result change
-python one_arm.py --tries    # the things to try below
-python one_arm.py --help     # every setting, with its unit and default
-python planimeter.py            # the episode's numbers
-python planimeter.py --plot     # the same, with its figure
-python planimeter.py --sliders  # move the settings and watch the result change
-python planimeter.py --tries    # the things to try below
-python planimeter.py --help     # every setting, with its unit and default
-```
+| Command | What you get |
+|---|---|
+| `python delivery_logs.py` | the episode's numbers |
+| `python delivery_logs.py --plot` | the same, with its figure |
+| `python delivery_logs.py --sliders` | move the settings and watch the result change |
+| `python delivery_logs.py --tries` | the things to try below |
+| `python delivery_logs.py --help` | every setting, with its unit and default |
+| `python encoder_derivatives.py` | the episode's numbers |
+| `python encoder_derivatives.py --plot` | the same, with its figure |
+| `python encoder_derivatives.py --sliders` | move the settings and watch the result change |
+| `python encoder_derivatives.py --tries` | the things to try below |
+| `python encoder_derivatives.py --help` | every setting, with its unit and default |
+| `python numerical_derivative.py` | the episode's numbers |
+| `python numerical_derivative.py --plot` | the same, with its figure |
+| `python numerical_derivative.py --sliders` | move the settings and watch the result change |
+| `python numerical_derivative.py --tries` | the things to try below |
+| `python numerical_derivative.py --help` | every setting, with its unit and default |
+| `python one_arm.py` | the episode's numbers |
+| `python one_arm.py --plot` | the same, with its figure |
+| `python one_arm.py --sliders` | move the settings and watch the result change |
+| `python one_arm.py --tries` | the things to try below |
+| `python one_arm.py --help` | every setting, with its unit and default |
+| `python planimeter.py` | the episode's numbers |
+| `python planimeter.py --plot` | the same, with its figure |
+| `python planimeter.py --sliders` | move the settings and watch the result change |
+| `python planimeter.py --tries` | the things to try below |
+| `python planimeter.py --help` | every setting, with its unit and default |
 
 ## Things to try
 

@@ -23,39 +23,29 @@ Every season has a folder, and in it every episode has one: Episode 0.1 is in
 
 ## Set up
 
-You need Python 3.10 or newer, and git. From the repository's folder:
+You do this once, for all the episodes: the [main page](../README.md#set-up) has the steps.
 
-```bash
-python3 -m venv .venv                  # a Python of its own for the course; on Windows: py -m venv .venv
-source .venv/bin/activate              # on Windows: .venv\Scripts\activate
-pip install -e software                # NumPy, SciPy, SymPy, Matplotlib and the course's own code
-```
+Some things need more, and they say so when it is missing. Add it in the folder `robotics-from-the-ground-up`:
 
-On Windows, type these lines in the Command Prompt: PowerShell may refuse the second one. On Ubuntu or Debian, first
-install the parts of Python that come separately: `sudo apt install python3-venv python3-tk`.
-
-Some things need more, and they say so when it is missing:
-
-```bash
-pip install -e "software[notebooks]"   # Jupyter and its sliders
-```
+| Command | What you get |
+|---|---|
+| `pip install -e "software[notebooks]"` | Jupyter and its sliders |
 
 ## Running an experiment
 
 Besides `video_code.py`, an episode's folder holds its experiments: they print more numbers,
 draw figures, and let you change every setting and watch what happens. All of them take the same
-options:
+options. Try them in the folder `software/s00-orientation/e01-what-makes-a-machine-a-robot`:
 
-```bash
-cd software/s00-orientation/e01-what-makes-a-machine-a-robot
-python explore.py              # the numbers
-python explore.py --dt 1.5     # the same with another setting: every setting is a flag
-python explore.py --plot       # the figure, in a window
-python explore.py --sliders    # a slider per setting: move one and the run repeats
-python explore.py --tries      # things to try, and what to look for
-python explore.py --help       # every setting, with its unit and default
-python explore.py --save f.png # the figure, in a file
-```
+| Command | What you get |
+|---|---|
+| `python explore.py` | the numbers |
+| `python explore.py --dt 1.5` | the same with another setting: every setting is a flag |
+| `python explore.py --plot` | the figure, in a window |
+| `python explore.py --sliders` | a slider per setting: move one and the run repeats |
+| `python explore.py --tries` | things to try, and what to look for |
+| `python explore.py --help` | every setting, with its unit and default |
+| `python explore.py --save f.png` | the figure, in a file |
 
 The settings use the names of the math: `--k_p` is `K_p`, `--x_d` is `x_d`, `--dt` is `dt`.
 Each episode's page lists its things to try. They are experiments to run, not exercises:

@@ -2,6 +2,9 @@
 
 *A dishwasher, a drone and a Mars rover: which of them are robots, and why?*
 
+Your first time here? [Set up the code](../../../README.md#set-up) once, for all the episodes. The commands
+on this page run in this episode's folder, `software/s00-orientation/e01-what-makes-a-machine-a-robot`.
+
 ## The code from the video
 
 [`video_code.py`](video_code.py): a cart drives to its goal by sensing, thinking and acting.
@@ -62,14 +65,14 @@ With a perfect sensor, the error `e_k = x_d - x_k` obeys `e_{k+1} = r e_k` with
 
 ## Run them
 
-```bash
-python explore.py            # the episode's numbers
-python explore.py --plot     # the same, with its figure
-python explore.py --sliders  # move the settings and watch the result change
-python explore.py --realtime # the loop in real time, one pass per tick
-python explore.py --tries    # the things to try below
-python explore.py --help     # every setting, with its unit and default
-```
+| Command | What you get |
+|---|---|
+| `python explore.py` | the episode's numbers |
+| `python explore.py --plot` | the same, with its figure |
+| `python explore.py --sliders` | move the settings and watch the result change |
+| `python explore.py --realtime` | the loop in real time, one pass per tick |
+| `python explore.py --tries` | the things to try below |
+| `python explore.py --help` | every setting, with its unit and default |
 
 ## Things to try
 

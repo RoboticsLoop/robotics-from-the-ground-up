@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
+
+# Build output
+build/
+*.log

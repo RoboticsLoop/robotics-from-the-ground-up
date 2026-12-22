@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfgu"
+version = "0.1.0"
+description = "Robotics from the Ground Up (Robotics Loop): the shared package rfgu and every episode's code"
+readme = "README.md"
+authors = [{ name = "Jorge Vilchis (Robotics Loop)" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "sympy>=1.12",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# Jupyter and its sliders, for the notebooks.
+notebooks = ["jupyterlab>=4", "ipywidgets>=8"]
+all = ["rfgu[notebooks]"]
+
+[tool.setuptools.packages.find]
+where = ["common"]
+include = ["rfgu*"]

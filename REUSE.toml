@@ -1,0 +1,17 @@
+version = 1
+SPDX-PackageName = "Robotics from the Ground Up"
+SPDX-PackageSupplier = "Jorge Vilchis (Robotics Loop)"
+
+# Where several entries match a file, the last one counts. LICENSE.md says the same in words.
+
+# Code, and the data that belongs to it
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Jorge Vilchis (Robotics Loop)"
+SPDX-License-Identifier = "MIT"
+
+# Text and pictures
+[[annotations]]
+path = ["**.md", "**.png", "**.jpg", "**.svg", "**.pdf"]
+SPDX-FileCopyrightText = "2026 Jorge Vilchis (Robotics Loop)"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

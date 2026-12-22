@@ -8,7 +8,7 @@ as long as you give credit. Two licenses cover it, one for each kind of work:
 | What | License | What it asks of you |
 |---|---|---|
 | **Code**: everything in [`software/`](software/) except its text and pictures, and the code shown inside the text | [MIT](LICENSES/MIT.txt) | Keep the copyright notice and the license text with the code. |
-| **Text and pictures**: every other document and picture, such as the READMEs of the episodes | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) | Name the author, link to the license, say if you changed something, and share what you make from it under the same license. |
+| **Text and pictures**: every other document and picture, such as the READMEs of the episodes and the posters | [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) | Name the author, link to the license, say if you changed something, and share what you make from it under the same license. |
 
 [`REUSE.toml`](REUSE.toml) says the same for programs that check licenses.
 

@@ -24,6 +24,16 @@ You need no robot. Everything runs on your computer, in Python.
 
 An episode's code arrives here when its video comes out.
 
+## Posters
+
+Two maps of what robotics is built on, to print and to mark, with a small drawing and the formula of every topic.
+[`posters/`](posters/) shows them.
+
+| Poster | English | Español |
+|---|---|---|
+| **The Map of Mathematics for Robotics**: 11 fields, 73 topics | [PDF](https://github.com/RoboticsLoop/robotics-from-the-ground-up/raw/main/posters/The_Map_of_Mathematics_for_Robotics.pdf) | [PDF](https://github.com/RoboticsLoop/robotics-from-the-ground-up/raw/main/posters/El_Mapa_de_las_Matematicas_para_la_Robotica.pdf) |
+| **The Map of Physics for Robotics**: 12 fields, 76 topics | [PDF](https://github.com/RoboticsLoop/robotics-from-the-ground-up/raw/main/posters/The_Map_of_Physics_for_Robotics.pdf) | [PDF](https://github.com/RoboticsLoop/robotics-from-the-ground-up/raw/main/posters/El_Mapa_de_la_Fisica_para_la_Robotica.pdf) |
+
 ## Set up
 
 You need Python 3.10 or newer, and git. In a terminal:

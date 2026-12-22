@@ -19,6 +19,7 @@ You need no robot. Everything runs on your computer, in Python.
 |---|---|---|
 | **0.1** What Makes a Machine a Robot? | [English](https://youtu.be/1X1ZNh-B574) · [Español](https://youtu.be/WiwtmgHxYDI) | [the code](software/s00-orientation/e01-what-makes-a-machine-a-robot/) |
 | **0.2** Anatomy of a Robot: Meet the Cast | [English](https://youtu.be/QZ-t4pnoNO0) · [Español](https://youtu.be/jhESGlP3LgE) | [the code](software/s00-orientation/e02-anatomy-of-a-robot-meet-the-cast/) |
+| **0.3** Models, Approximations and Error | [English](https://youtu.be/NZDtiRw9860) · [Español](https://youtu.be/xAj4pPFZxdg) | [the code](software/s00-orientation/e03-models-approximations-and-error/) |
 
 An episode's code arrives here when its video comes out.
 

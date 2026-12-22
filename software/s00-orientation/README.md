@@ -7,3 +7,4 @@ below it let you change every setting. How to set up and run the code is in
 | Episode | The code from the video | Experiments |
 |---|---|---|
 | [0.1 What Makes a Machine a Robot?](e01-what-makes-a-machine-a-robot/) | [`video_code.py`](e01-what-makes-a-machine-a-robot/video_code.py) | [`explore.py`](e01-what-makes-a-machine-a-robot/explore.py) |
+| [0.2 Anatomy of a Robot: Meet the Cast](e02-anatomy-of-a-robot-meet-the-cast/) | [`video_code.py`](e02-anatomy-of-a-robot-meet-the-cast/video_code.py), [`video_code_encoder.py`](e02-anatomy-of-a-robot-meet-the-cast/video_code_encoder.py) | [`explore_dof.py`](e02-anatomy-of-a-robot-meet-the-cast/explore_dof.py), [`explore_vacuum.py`](e02-anatomy-of-a-robot-meet-the-cast/explore_vacuum.py), [`robot_anatomy.py`](e02-anatomy-of-a-robot-meet-the-cast/robot_anatomy.py) |

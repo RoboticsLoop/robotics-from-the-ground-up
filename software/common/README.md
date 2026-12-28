@@ -8,6 +8,7 @@ without installing.
 | `rfgu.experiment` | `Experiment` and `Param`: every episode's script describes its experiment once and gets the command-line settings, the figure, the sliders, the things to try, the Jupyter calls and the test, all working the same way in every episode. |
 | `rfgu.realtime` | `Clock`: keeps a loop in step with the clock, one pass per tick, as a robot's control loop must. |
 | `rfgu.plotting` | The series' plot style: the same colour for the same role in every episode (the target in pink, the robot's state in green, measurements in blue, commands in orange, a model in grey), and `equal` / `equal_3d` for drawings in space at true scale. |
+| `rfgu.robots` | The robots of the series, each as a URDF and as an MJCF file, with meshes, textures, collision shapes and masses (Ep 0.5): `load` gives MuJoCo's model of one, `path` says where a file is, for other programs. [Its page](rfgu/robots/README.md) says what the files hold. |
 
 Later seasons add the code that many episodes reuse. Each function names the episode that
 explains it. An episode whose subject is an algorithm has its own line-by-line copy of that

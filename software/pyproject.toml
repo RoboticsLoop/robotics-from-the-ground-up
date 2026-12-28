@@ -19,10 +19,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# MuJoCo: the physics simulator (Seasons 0, 3, 6, 8 and 15). Version 3.10 is the last one with ready-made files for Intel Macs.
+sim = ["mujoco>=3.1", "mujoco<3.11; sys_platform == 'darwin' and platform_machine == 'x86_64'"]
 # Jupyter and its sliders, for the notebooks.
 notebooks = ["jupyterlab>=4", "ipywidgets>=8"]
-all = ["rfgu[notebooks]"]
+all = ["rfgu[sim,notebooks]"]
 
 [tool.setuptools.packages.find]
 where = ["common"]
 include = ["rfgu*"]
+
+[tool.setuptools.package-data]
+rfgu = [
+    "robots/*/*.urdf", "robots/*/*.xml", "robots/*/meshes/*.obj", "robots/*/textures/*.png",
+]

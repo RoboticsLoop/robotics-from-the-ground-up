@@ -1,0 +1,141 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the quadrotor. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="quadrotor">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="white" type="2d" file="white.png"/>
+    <material name="white" texture="white" specular="0.5" shininess="0.6"/>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="carbon" type="2d" file="carbon.png"/>
+    <material name="carbon" texture="carbon" specular="0.7" shininess="0.8"/>
+    <texture name="dark_aluminium" type="2d" file="dark_aluminium.png"/>
+    <material name="dark_aluminium" texture="dark_aluminium" specular="0.7" shininess="0.6" reflectance="0.05"/>
+    <texture name="steel" type="2d" file="steel.png"/>
+    <material name="steel" texture="steel" specular="1" shininess="0.9" reflectance="0.1"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <material name="sensor" rgba="0.337 0.706 0.914 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <material name="computer" rgba="0.961 0.835 0.278 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <material name="light_front" rgba="0.941 0.498 0.235 1" specular="0.3" shininess="0.5" emission="0.8"/>
+    <material name="light_rear" rgba="1 1 1 1" specular="0.3" shininess="0.5" emission="0.8"/>
+    <material name="glass" rgba="0.039 0.051 0.071 1" specular="1" shininess="1" reflectance="0.1"/>
+    <material name="smoke" rgba="0.063 0.075 0.094 1" specular="1" shininess="0.9" reflectance="0.05"/>
+    <mesh file="base_link_carbon.obj"/>
+    <mesh file="base_link_graphite.obj"/>
+    <mesh file="base_link_white.obj"/>
+    <mesh file="base_link_smoke.obj"/>
+    <mesh file="base_link_light_rear.obj"/>
+    <mesh file="base_link_light_front.obj"/>
+    <mesh file="base_link_computer.obj"/>
+    <mesh file="camera_graphite.obj"/>
+    <mesh file="camera_dark_aluminium.obj"/>
+    <mesh file="camera_glass.obj"/>
+    <mesh file="camera_sensor.obj"/>
+    <mesh file="propeller_rear_left_actuator.obj"/>
+    <mesh file="propeller_rear_left_graphite.obj"/>
+    <mesh file="propeller_rear_left_steel.obj"/>
+    <mesh file="propeller_rear_right_actuator.obj"/>
+    <mesh file="propeller_rear_right_graphite.obj"/>
+    <mesh file="propeller_rear_right_steel.obj"/>
+    <mesh file="propeller_front_right_actuator.obj"/>
+    <mesh file="propeller_front_right_graphite.obj"/>
+    <mesh file="propeller_front_right_steel.obj"/>
+    <mesh file="propeller_front_left_actuator.obj"/>
+    <mesh file="propeller_front_left_graphite.obj"/>
+    <mesh file="propeller_front_left_steel.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0.124">
+      <freejoint name="base_joint"/>
+      <inertial pos="-0.00801743 0 -0.0104574" mass="1.36" fullinertia="0.00638539 0.00907229 0.0121867 0 -0.000178857 0"/>
+      <geom class="visual" mesh="base_link_carbon" material="carbon"/>
+      <geom class="visual" mesh="base_link_graphite" material="graphite"/>
+      <geom class="visual" mesh="base_link_white" material="white"/>
+      <geom class="visual" mesh="base_link_smoke" material="smoke"/>
+      <geom class="visual" mesh="base_link_light_rear" material="light_rear"/>
+      <geom class="visual" mesh="base_link_light_front" material="light_front"/>
+      <geom class="visual" mesh="base_link_computer" material="computer"/>
+      <geom class="collision" type="box" pos="0 0 0" size="0.135 0.1 0.035"/>
+      <geom class="collision" type="box" pos="-0.01 0 0.045" size="0.1 0.075 0.015"/>
+      <geom class="collision" type="box" pos="-0.02 0 -0.045" size="0.09 0.06 0.0225"/>
+      <geom class="collision" type="cylinder" pos="-0.09 0 0.091" size="0.025 0.03"/>
+      <geom class="collision" type="cylinder" pos="-0.0954594 0.0954594 0" size="0.012 0.12" zaxis="-0.707107 0.707107 0"/>
+      <geom class="collision" type="cylinder" pos="-0.0954594 -0.0954594 0" size="0.012 0.12" zaxis="-0.707107 -0.707107 0"/>
+      <geom class="collision" type="cylinder" pos="0.0954594 -0.0954594 0" size="0.012 0.12" zaxis="0.707107 -0.707107 0"/>
+      <geom class="collision" type="cylinder" pos="0.0954594 0.0954594 0" size="0.012 0.12" zaxis="0.707107 0.707107 0"/>
+      <geom class="collision" type="cylinder" pos="0 -0.09 -0.118" size="0.006 0.14" zaxis="-1 0 0"/>
+      <geom class="collision" type="cylinder" pos="0 0.09 -0.118" size="0.006 0.14" zaxis="-1 0 0"/>
+      <site name="imu" pos="0 0 0" size="0.005" group="4"/>
+      <site name="rotor_rear_left" pos="-0.190919 0.190919 0.06" size="0.01" group="4"/>
+      <site name="rotor_rear_right" pos="-0.190919 -0.190919 0.06" size="0.01" group="4"/>
+      <site name="rotor_front_right" pos="0.190919 -0.190919 0.06" size="0.01" group="4"/>
+      <site name="rotor_front_left" pos="0.190919 0.190919 0.06" size="0.01" group="4"/>
+      <body name="camera" pos="0.165 0 -0.065">
+        <inertial pos="-1.26281e-05 0 0.0039164" mass="0.08" fullinertia="3.397e-05 4.88736e-05 5.11826e-05 0 7.82885e-06 0"/>
+        <geom class="visual" mesh="camera_graphite" material="graphite"/>
+        <geom class="visual" mesh="camera_dark_aluminium" material="dark_aluminium"/>
+        <geom class="visual" mesh="camera_glass" material="glass"/>
+        <geom class="visual" mesh="camera_sensor" material="sensor"/>
+        <geom class="collision" type="box" pos="0 0 0" size="0.025 0.03 0.0225"/>
+        <geom class="collision" type="cylinder" pos="0.034 0 0" size="0.019 0.009" zaxis="-1 0 0"/>
+        <camera name="front" pos="0.045 0 0" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+      </body>
+      <body name="propeller_rear_left" pos="-0.190919 0.190919 0.033">
+        <joint name="propeller_rear_left_joint" axis="0 0 1" damping="1e-06" actuatorfrcrange="-0.2 0.2"/>
+        <inertial pos="0 -1.26741e-09 0.00482084" mass="0.015" fullinertia="1.15354e-05 1.15354e-05 1.80844e-05 6.4042e-06 0 0"/>
+        <geom class="visual" mesh="propeller_rear_left_actuator" material="actuator"/>
+        <geom class="visual" mesh="propeller_rear_left_graphite" material="graphite"/>
+        <geom class="visual" mesh="propeller_rear_left_steel" material="steel"/>
+        <geom class="collision" type="cylinder" pos="0 0 0.027" size="0.125 0.0025"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.029 0.015"/>
+      </body>
+      <body name="propeller_rear_right" pos="-0.190919 -0.190919 0.033">
+        <joint name="propeller_rear_right_joint" axis="0 0 1" damping="1e-06" actuatorfrcrange="-0.2 0.2"/>
+        <inertial pos="0 -1.07501e-09 0.00482084" mass="0.015" fullinertia="1.15354e-05 1.15354e-05 1.80844e-05 -6.4042e-06 0 0"/>
+        <geom class="visual" mesh="propeller_rear_right_actuator" material="actuator"/>
+        <geom class="visual" mesh="propeller_rear_right_graphite" material="graphite"/>
+        <geom class="visual" mesh="propeller_rear_right_steel" material="steel"/>
+        <geom class="collision" type="cylinder" pos="0 0 0.027" size="0.125 0.0025"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.029 0.015"/>
+      </body>
+      <body name="propeller_front_right" pos="0.190919 -0.190919 0.033">
+        <joint name="propeller_front_right_joint" axis="0 0 1" damping="1e-06" actuatorfrcrange="-0.2 0.2"/>
+        <inertial pos="-2.47706e-09 0 0.00482084" mass="0.015" fullinertia="1.15354e-05 1.15354e-05 1.80844e-05 6.4042e-06 0 0"/>
+        <geom class="visual" mesh="propeller_front_right_actuator" material="actuator"/>
+        <geom class="visual" mesh="propeller_front_right_graphite" material="graphite"/>
+        <geom class="visual" mesh="propeller_front_right_steel" material="steel"/>
+        <geom class="collision" type="cylinder" pos="0 0 0.027" size="0.125 0.0025"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.029 0.015"/>
+      </body>
+      <body name="propeller_front_left" pos="0.190919 0.190919 0.033">
+        <joint name="propeller_front_left_joint" axis="0 0 1" damping="1e-06" actuatorfrcrange="-0.2 0.2"/>
+        <inertial pos="3.46869e-09 0 0.00482084" mass="0.015" fullinertia="1.15354e-05 1.15354e-05 1.80844e-05 -6.4042e-06 0 0"/>
+        <geom class="visual" mesh="propeller_front_left_actuator" material="actuator"/>
+        <geom class="visual" mesh="propeller_front_left_graphite" material="graphite"/>
+        <geom class="visual" mesh="propeller_front_left_steel" material="steel"/>
+        <geom class="collision" type="cylinder" pos="0 0 0.027" size="0.125 0.0025"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.029 0.015"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="rotor_rear_left" site="rotor_rear_left" gear="0 0 1 0 0 -0.016" ctrlrange="0 8"/>
+    <motor name="rotor_rear_right" site="rotor_rear_right" gear="0 0 1 0 0 0.016" ctrlrange="0 8"/>
+    <motor name="rotor_front_right" site="rotor_front_right" gear="0 0 1 0 0 -0.016" ctrlrange="0 8"/>
+    <motor name="rotor_front_left" site="rotor_front_left" gear="0 0 1 0 0 0.016" ctrlrange="0 8"/>
+  </actuator>
+
+  <sensor>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accelerometer" site="imu"/>
+    <framepos name="gps" objtype="site" objname="imu"/>
+  </sensor>
+</mujoco>

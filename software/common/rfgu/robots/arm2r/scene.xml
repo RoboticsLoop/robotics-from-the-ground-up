@@ -1,0 +1,29 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the 2-link arm on a floor, with light. Open this one in MuJoCo's viewer. -->
+<mujoco model="arm2r_scene">
+  <include file="arm2r.xml"/>
+
+  <option timestep="0.002" integrator="implicitfast"/>
+  <statistic center="0.188 -0.021 0.288" extent="0.781"/>
+
+  <visual>
+    <headlight ambient="0.35 0.35 0.38" diffuse="0.35 0.35 0.35" specular="0.1 0.1 0.1"/>
+    <global azimuth="72" elevation="-18"/>
+    <quality shadowsize="4096"/>
+    <rgba haze="0.05 0.06 0.08 1"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.09 0.11 0.15" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="floor" type="2d" builtin="checker" rgb1="0.09 0.11 0.14" rgb2="0.075 0.09 0.12" mark="edge" markrgb="0.2 0.23 0.28" width="300" height="300"/>
+    <material name="floor" texture="floor" texuniform="true" texrepeat="5 5" reflectance="0.12"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.867 0.658 1.646" dir="-0.8 -0.8 -1.6" directional="true" diffuse="0.75 0.75 0.72" specular="0.4 0.4 0.4"/>
+    <geom name="floor" type="plane" pos="0 0 0" size="0 0 0.05" material="floor"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="home" qpos="0.959931 -1.39626"/>
+  </keyframe>
+</mujoco>

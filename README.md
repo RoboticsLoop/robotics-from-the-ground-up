@@ -21,6 +21,7 @@ You need no robot. Everything runs on your computer, in Python.
 | **0.2** Anatomy of a Robot: Meet the Cast | [English](https://youtu.be/QZ-t4pnoNO0) · [Español](https://youtu.be/jhESGlP3LgE) | [the code](software/s00-orientation/e02-anatomy-of-a-robot-meet-the-cast/) |
 | **0.3** Models, Approximations and Error | [English](https://youtu.be/NZDtiRw9860) · [Español](https://youtu.be/xAj4pPFZxdg) | [the code](software/s00-orientation/e03-models-approximations-and-error/) |
 | **0.4** The Mathematics of Robotics | [English](https://youtu.be/ENmY1C1b1TU) · [Español](https://youtu.be/tiHI9Op-D-Y) | [the code](software/s00-orientation/e04-the-mathematics-of-robotics/) |
+| **0.5** Your Robotics Toolkit | [English](https://youtu.be/homPUu0hXgQ) · [Español](https://youtu.be/MHYF0jn7n-Y) | [the code](software/s00-orientation/e05-your-robotics-toolkit/) |
 
 An episode's code arrives here when its video comes out.
 
@@ -62,6 +63,10 @@ pip install -e software
 
 Now the course has a Python of its own, in the folder `.venv`, with NumPy, SciPy, SymPy, Matplotlib and the course's
 own code. In a new terminal, only the second and the fourth line are needed again.
+
+These lines use `venv`, because it comes with Python. Another tool that makes environments works just as well, such as
+conda or uv: use the one that suits you best, or the one you already use. Make an environment with Python 3.10 or newer,
+activate it, and install the code with the last line. With uv, that line begins with `uv pip`.
 
 Then run the code from the first video:
 

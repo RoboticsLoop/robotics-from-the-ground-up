@@ -29,7 +29,10 @@ Some things need more, and they say so when it is missing. Add it in the folder 
 
 | Command | What you get |
 |---|---|
+| `pip install -e "software[sim]"` | MuJoCo, the physics simulator |
 | `pip install -e "software[notebooks]"` | Jupyter and its sliders |
+
+On a Mac with an Intel processor, MuJoCo needs Python 3.10 to 3.14.
 
 ## Running an experiment
 

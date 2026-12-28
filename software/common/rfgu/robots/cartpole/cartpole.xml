@@ -1,0 +1,66 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the cart-pole. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="cartpole">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="aluminium" type="2d" file="aluminium.png"/>
+    <material name="aluminium" texture="aluminium" specular="0.8" shininess="0.6" reflectance="0.05"/>
+    <texture name="dark_aluminium" type="2d" file="dark_aluminium.png"/>
+    <material name="dark_aluminium" texture="dark_aluminium" specular="0.7" shininess="0.6" reflectance="0.05"/>
+    <texture name="steel" type="2d" file="steel.png"/>
+    <material name="steel" texture="steel" specular="1" shininess="0.9" reflectance="0.1"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <mesh file="rail_dark_aluminium.obj"/>
+    <mesh file="rail_aluminium.obj"/>
+    <mesh file="cart_graphite.obj"/>
+    <mesh file="cart_actuator.obj"/>
+    <mesh file="pole_aluminium.obj"/>
+    <mesh file="pole_steel.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="rail">
+      <inertial pos="0 0 0.0769445" mass="4" fullinertia="0.00749855 0.441688 0.44013 0 0 0"/>
+      <geom class="visual" mesh="rail_dark_aluminium" material="dark_aluminium"/>
+      <geom class="visual" mesh="rail_aluminium" material="aluminium"/>
+      <geom class="collision" type="box" pos="0 0 0.1" size="0.45 0.025 0.02"/>
+      <geom class="collision" type="box" pos="-0.42 0 0.04" size="0.025 0.07 0.04"/>
+      <geom class="collision" type="box" pos="0.42 0 0.04" size="0.025 0.07 0.04"/>
+      <body name="cart" pos="0 0 0.12">
+        <joint name="slider" type="slide" axis="1 0 0" range="-0.32 0.32" damping="0.1" actuatorfrcrange="-20 20"/>
+        <inertial pos="0 0.01875 0.035" mass="1" fullinertia="0.00217715 0.00194792 0.00342979 0 0 0"/>
+        <geom class="visual" mesh="cart_graphite" material="graphite"/>
+        <geom class="visual" mesh="cart_actuator" material="actuator"/>
+        <geom class="collision" type="box" pos="0 0 0.0375" size="0.08 0.055 0.0325"/>
+        <geom class="collision" type="cylinder" pos="0 0.078 0.035" size="0.03 0.022" zaxis="0 1 0"/>
+        <body name="pole" pos="0 -0.065 0.05">
+          <joint name="pivot" axis="0 1 0" damping="0.0002"/>
+          <inertial pos="-3.57734e-09 0 0.4125" mass="0.2" fullinertia="0.00632854 0.00632854 2.79765e-05 0 0 0"/>
+          <geom class="visual" mesh="pole_aluminium" material="aluminium"/>
+          <geom class="visual" mesh="pole_steel" material="steel"/>
+          <geom class="collision" type="cylinder" pos="0 0 0.275" size="0.008 0.275"/>
+          <geom class="collision" type="sphere" pos="0 0 0.55" size="0.025"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="slider" joint="slider" ctrlrange="-20 20"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="position" joint="slider"/>
+    <jointpos name="angle" joint="pivot"/>
+    <jointvel name="velocity" joint="slider"/>
+    <jointvel name="angular_velocity" joint="pivot"/>
+  </sensor>
+</mujoco>

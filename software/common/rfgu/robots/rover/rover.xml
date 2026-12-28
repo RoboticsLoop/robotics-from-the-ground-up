@@ -1,0 +1,92 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the rover. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="rover">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="white" type="2d" file="white.png"/>
+    <material name="white" texture="white" specular="0.5" shininess="0.6"/>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="steel" type="2d" file="steel.png"/>
+    <material name="steel" texture="steel" specular="1" shininess="0.9" reflectance="0.1"/>
+    <texture name="rubber" type="2d" file="rubber.png"/>
+    <material name="rubber" texture="rubber" specular="0.1" shininess="0.1"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <material name="sensor" rgba="0.337 0.706 0.914 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <material name="smoke" rgba="0.063 0.075 0.094 1" specular="1" shininess="0.9" reflectance="0.05"/>
+    <mesh file="base_link_white.obj"/>
+    <mesh file="base_link_graphite.obj"/>
+    <mesh file="wheel_left_actuator.obj"/>
+    <mesh file="wheel_left_rubber.obj"/>
+    <mesh file="wheel_right_actuator.obj"/>
+    <mesh file="wheel_right_rubber.obj"/>
+    <mesh file="caster_steel.obj"/>
+    <mesh file="lidar_smoke.obj"/>
+    <mesh file="lidar_sensor.obj"/>
+    <mesh file="camera_graphite.obj"/>
+    <mesh file="camera_sensor.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 -0.03 0.07">
+      <freejoint name="base_joint"/>
+      <inertial pos="-0.0315625 0 0.0485" mass="3.2" fullinertia="0.0308802 0.0246427 0.0484036 0 0.0002695 0"/>
+      <geom class="visual" mesh="base_link_white" material="white"/>
+      <geom class="visual" mesh="base_link_graphite" material="graphite"/>
+      <geom class="collision" type="box" pos="-0.03 0 0.04" size="0.15 0.17 0.05"/>
+      <geom class="collision" type="box" pos="-0.04 0 0.098" size="0.12 0.14 0.0075"/>
+      <geom class="collision" type="cylinder" pos="-0.05 0 0.12" size="0.055 0.015"/>
+      <site name="imu" pos="-0.03 0 0.04" size="0.005" group="4"/>
+      <body name="wheel_left" pos="0 0.19 0">
+        <joint name="wheel_left_joint" axis="0 1 0" damping="0.002" armature="0.002" actuatorfrcrange="-1.5 1.5"/>
+        <inertial pos="0 0 0" mass="0.25" fullinertia="0.00029072 0.000513512 0.00029072 0 0 0"/>
+        <geom class="visual" mesh="wheel_left_actuator" material="actuator"/>
+        <geom class="visual" mesh="wheel_left_rubber" material="rubber"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.07 0.02" zaxis="0 1 0"/>
+      </body>
+      <body name="wheel_right" pos="0 -0.19 0">
+        <joint name="wheel_right_joint" axis="0 1 0" damping="0.002" armature="0.002" actuatorfrcrange="-1.5 1.5"/>
+        <inertial pos="0 0 0" mass="0.25" fullinertia="0.00029072 0.000513512 0.00029072 0 0 0"/>
+        <geom class="visual" mesh="wheel_right_actuator" material="actuator"/>
+        <geom class="visual" mesh="wheel_right_rubber" material="rubber"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.07 0.02" zaxis="0 1 0"/>
+      </body>
+      <body name="caster" pos="-0.14 0 -0.045">
+        <inertial pos="0 -7.15469e-09 0" mass="0.05" fullinertia="1.24466e-05 1.24466e-05 1.24288e-05 0 0 0"/>
+        <geom class="visual" mesh="caster_steel" material="steel"/>
+        <geom class="collision" type="sphere" pos="0 0 0" size="0.025" priority="1" condim="1"/>
+      </body>
+      <body name="lidar" pos="-0.05 0 0.155">
+        <inertial pos="0 0 0" mass="0.12" fullinertia="8.84097e-05 8.84097e-05 0.000149447 0 0 0"/>
+        <geom class="visual" mesh="lidar_smoke" material="smoke"/>
+        <geom class="visual" mesh="lidar_sensor" material="sensor"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.05 0.02"/>
+      </body>
+      <body name="camera" pos="0.125 0 0.06">
+        <inertial pos="0.000617529 0 0" mass="0.03" fullinertia="1.03188e-05 3.16446e-06 9.37522e-06 0 0 0"/>
+        <geom class="visual" mesh="camera_graphite" material="graphite"/>
+        <geom class="visual" mesh="camera_sensor" material="sensor"/>
+        <geom class="collision" type="box" pos="0 0 0" size="0.01 0.03 0.015"/>
+        <camera name="front" pos="0.015 0 0" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="wheel_left" joint="wheel_left_joint" kv="0.5" ctrlrange="-15 15" forcerange="-1.5 1.5"/>
+    <velocity name="wheel_right" joint="wheel_right_joint" kv="0.5" ctrlrange="-15 15" forcerange="-1.5 1.5"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="encoder_left" joint="wheel_left_joint"/>
+    <jointpos name="encoder_right" joint="wheel_right_joint"/>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accelerometer" site="imu"/>
+  </sensor>
+</mujoco>

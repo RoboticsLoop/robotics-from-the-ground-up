@@ -1,0 +1,131 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the 6-axis arm. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="arm6">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="white" type="2d" file="white.png"/>
+    <material name="white" texture="white" specular="0.5" shininess="0.6"/>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="aluminium" type="2d" file="aluminium.png"/>
+    <material name="aluminium" texture="aluminium" specular="0.8" shininess="0.6" reflectance="0.05"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <material name="sensor" rgba="0.337 0.706 0.914 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <mesh file="base_graphite.obj"/>
+    <mesh file="shoulder_white.obj"/>
+    <mesh file="upper_arm_white.obj"/>
+    <mesh file="upper_arm_actuator.obj"/>
+    <mesh file="forearm_white.obj"/>
+    <mesh file="forearm_actuator.obj"/>
+    <mesh file="wrist_1_white.obj"/>
+    <mesh file="wrist_2_white.obj"/>
+    <mesh file="wrist_2_actuator.obj"/>
+    <mesh file="wrist_3_aluminium.obj"/>
+    <mesh file="wrist_3_sensor.obj"/>
+    <mesh file="wrist_3_graphite.obj"/>
+    <mesh file="gripper_graphite.obj"/>
+    <mesh file="finger_left_aluminium.obj"/>
+    <mesh file="finger_right_aluminium.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="base">
+      <inertial pos="0 0 0.025" mass="4" fullinertia="0.0150355 0.0150355 0.0284321 0 0 0"/>
+      <geom class="visual" mesh="base_graphite" material="graphite"/>
+      <geom class="collision" type="cylinder" pos="0 0 0.025" size="0.12 0.025"/>
+      <body name="shoulder" pos="0 0 0.05">
+        <joint name="joint_1" axis="0 0 1" range="-6.28319 6.28319" damping="1" armature="0.1" actuatorfrcrange="-150 150"/>
+        <inertial pos="0 0 0.085" mass="3.7" fullinertia="0.0154241 0.0154241 0.0132477 0 0 0"/>
+        <geom class="visual" mesh="shoulder_white" material="white"/>
+        <geom class="collision" type="cylinder" pos="0 0 0.086" size="0.085 0.084"/>
+        <body name="upper_arm" pos="0 0 0.22">
+          <joint name="joint_2" axis="0 1 0" range="-6.28319 6.28319" damping="1" armature="0.1" actuatorfrcrange="-150 150"/>
+          <inertial pos="0 0.00309288 0.10256" mass="8.4" fullinertia="0.16864 0.164817 0.023259 0 0 0.00266452"/>
+          <geom class="visual" mesh="upper_arm_white" material="white"/>
+          <geom class="visual" mesh="upper_arm_actuator" material="actuator"/>
+          <geom class="collision" type="cylinder" pos="0 0 0" size="0.08 0.085" zaxis="0 1 0"/>
+          <geom class="collision" type="box" pos="0 0 0.21" size="0.05 0.05 0.21"/>
+          <body name="forearm" pos="0 0 0.42">
+            <joint name="joint_3" axis="0 1 0" range="-2.8 2.8" damping="1" armature="0.1" actuatorfrcrange="-150 150"/>
+            <inertial pos="0.0839169 0.00300198 0" mass="2.3" fullinertia="0.00497115 0.0327673 0.0336632 0.000579409 0 0"/>
+            <geom class="visual" mesh="forearm_white" material="white"/>
+            <geom class="visual" mesh="forearm_actuator" material="actuator"/>
+            <geom class="collision" type="cylinder" pos="0 0 0" size="0.07 0.075" zaxis="0 1 0"/>
+            <geom class="collision" type="box" pos="0.18 0 0" size="0.18 0.0425 0.0425"/>
+            <body name="wrist_1" pos="0.36 0 0">
+              <joint name="joint_4" axis="1 0 0" range="-6.28319 6.28319" damping="1" armature="0.1" actuatorfrcrange="-28 28"/>
+              <inertial pos="0.03 0 0" mass="1.2" fullinertia="0.001792 0.00187586 0.00187586 0 0 0"/>
+              <geom class="visual" mesh="wrist_1_white" material="white"/>
+              <geom class="collision" type="cylinder" pos="0.005 0 0" size="0.055 0.025" zaxis="-1 0 0"/>
+              <body name="wrist_2" pos="0.08 0 0">
+                <joint name="joint_5" axis="0 1 0" range="-6.28319 6.28319" damping="1" armature="0.1" actuatorfrcrange="-28 28"/>
+                <inertial pos="0 0.00426433 0" mass="1.2" fullinertia="0.00199138 0.00149581 0.00199138 0 0 0"/>
+                <geom class="visual" mesh="wrist_2_white" material="white"/>
+                <geom class="visual" mesh="wrist_2_actuator" material="actuator"/>
+                <geom class="collision" type="cylinder" pos="0 0 0" size="0.05 0.055" zaxis="0 1 0"/>
+                <body name="wrist_3" pos="0 0 -0.06">
+                  <joint name="joint_6" axis="0 0 -1" range="-6.28319 6.28319" damping="1" armature="0.1" actuatorfrcrange="-28 28"/>
+                  <inertial pos="0 0 -0.0298507" mass="0.3" fullinertia="0.000291544 0.000291544 0.000289885 0 0 0"/>
+                  <geom class="visual" mesh="wrist_3_aluminium" material="aluminium"/>
+                  <geom class="visual" mesh="wrist_3_sensor" material="sensor"/>
+                  <geom class="visual" mesh="wrist_3_graphite" material="graphite"/>
+                  <geom class="collision" type="cylinder" pos="0 0 -0.035" size="0.045 0.035"/>
+                  <site name="force_sensor" pos="0 0 -0.047" size="0.005" group="4"/>
+                  <body name="gripper" pos="0 0 -0.07">
+                    <inertial pos="0 0 -0.02" mass="0.6" fullinertia="0.000654328 0.000191588 0.000696412 0 0 0"/>
+                    <geom class="visual" mesh="gripper_graphite" material="graphite"/>
+                    <geom class="collision" type="box" pos="0 0 -0.02" size="0.025 0.055 0.02"/>
+                    <body name="finger_left" pos="0 0.035 -0.035">
+                      <joint name="finger_left_joint" type="slide" axis="0 -1 0" range="0 0.029" solreflimit="0.004 1" damping="5" armature="0.01" actuatorfrcrange="-40 40"/>
+                      <inertial pos="0 0 -0.035" mass="0.05" fullinertia="2.04639e-05 2.34584e-05 4.1378e-06 0 0 0"/>
+                      <geom class="visual" mesh="finger_left_aluminium" material="aluminium"/>
+                      <geom class="collision" type="box" pos="0 0 -0.035" size="0.015 0.006 0.035"/>
+                    </body>
+                    <body name="finger_right" pos="0 -0.035 -0.035">
+                      <joint name="finger_right_joint" type="slide" axis="0 1 0" range="0 0.029" solreflimit="0.004 1" damping="5" armature="0.01" actuatorfrcrange="-40 40"/>
+                      <inertial pos="0 0 -0.035" mass="0.05" fullinertia="2.04639e-05 2.34584e-05 4.1378e-06 0 0 0"/>
+                      <geom class="visual" mesh="finger_right_aluminium" material="aluminium"/>
+                      <geom class="collision" type="box" pos="0 0 -0.035" size="0.015 0.006 0.035"/>
+                    </body>
+                    <site name="tcp" pos="0 0 -0.095" size="0.005" group="4"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="finger_right_joint" joint2="finger_left_joint" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.98 0.999 0.001"/>
+  </equality>
+
+  <actuator>
+    <position name="joint_1" joint="joint_1" kp="6000" kv="600" ctrlrange="-6.28319 6.28319" forcerange="-150 150"/>
+    <position name="joint_2" joint="joint_2" kp="6000" kv="600" ctrlrange="-6.28319 6.28319" forcerange="-150 150"/>
+    <position name="joint_3" joint="joint_3" kp="4000" kv="400" ctrlrange="-2.8 2.8" forcerange="-150 150"/>
+    <position name="joint_4" joint="joint_4" kp="1500" kv="100" ctrlrange="-6.28319 6.28319" forcerange="-28 28"/>
+    <position name="joint_5" joint="joint_5" kp="1500" kv="100" ctrlrange="-6.28319 6.28319" forcerange="-28 28"/>
+    <position name="joint_6" joint="joint_6" kp="800" kv="50" ctrlrange="-6.28319 6.28319" forcerange="-28 28"/>
+    <motor name="grip" joint="finger_left_joint" ctrlrange="-40 40"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="angle_1" joint="joint_1"/>
+    <jointpos name="angle_2" joint="joint_2"/>
+    <jointpos name="angle_3" joint="joint_3"/>
+    <jointpos name="angle_4" joint="joint_4"/>
+    <jointpos name="angle_5" joint="joint_5"/>
+    <jointpos name="angle_6" joint="joint_6"/>
+    <force name="wrist_force" site="force_sensor"/>
+    <torque name="wrist_torque" site="force_sensor"/>
+  </sensor>
+</mujoco>

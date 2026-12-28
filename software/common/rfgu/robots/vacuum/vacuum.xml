@@ -1,0 +1,140 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the vacuum robot. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="vacuum">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="white" type="2d" file="white.png"/>
+    <material name="white" texture="white" specular="0.5" shininess="0.6"/>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="dark_aluminium" type="2d" file="dark_aluminium.png"/>
+    <material name="dark_aluminium" texture="dark_aluminium" specular="0.7" shininess="0.6" reflectance="0.05"/>
+    <texture name="steel" type="2d" file="steel.png"/>
+    <material name="steel" texture="steel" specular="1" shininess="0.9" reflectance="0.1"/>
+    <texture name="rubber" type="2d" file="rubber.png"/>
+    <material name="rubber" texture="rubber" specular="0.1" shininess="0.1"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <material name="sensor" rgba="0.337 0.706 0.914 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <material name="computer" rgba="0.961 0.835 0.278 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <material name="smoke" rgba="0.063 0.075 0.094 1" specular="1" shininess="0.9" reflectance="0.05"/>
+    <material name="board" rgba="0.051 0.102 0.082 1" specular="0.4" shininess="0.5"/>
+    <material name="chip" rgba="0.078 0.082 0.098 1" specular="0.3" shininess="0.4"/>
+    <mesh file="base_link_graphite.obj"/>
+    <mesh file="base_link_white.obj"/>
+    <mesh file="base_link_smoke.obj"/>
+    <mesh file="base_link_actuator.obj"/>
+    <mesh file="base_link_sensor.obj"/>
+    <mesh file="base_link_dark_aluminium.obj"/>
+    <mesh file="base_link_board.obj"/>
+    <mesh file="base_link_chip.obj"/>
+    <mesh file="base_link_computer.obj"/>
+    <mesh file="bumper_graphite.obj"/>
+    <mesh file="lidar_smoke.obj"/>
+    <mesh file="lidar_graphite.obj"/>
+    <mesh file="lidar_sensor.obj"/>
+    <mesh file="wheel_left_actuator.obj"/>
+    <mesh file="wheel_left_rubber.obj"/>
+    <mesh file="wheel_right_actuator.obj"/>
+    <mesh file="wheel_right_rubber.obj"/>
+    <mesh file="caster_steel.obj"/>
+    <mesh file="main_brush_rubber.obj"/>
+    <mesh file="main_brush_graphite.obj"/>
+    <mesh file="side_brush_white.obj"/>
+    <mesh file="side_brush_actuator.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0.035">
+      <freejoint name="base_joint"/>
+      <inertial pos="-0.00515401 0.00316573 0.0163137" mass="2.5" fullinertia="0.0174492 0.0170915 0.0299835 -0.000937925 0.000385588 0.000235113"/>
+      <geom class="visual" mesh="base_link_graphite" material="graphite"/>
+      <geom class="visual" mesh="base_link_white" material="white"/>
+      <geom class="visual" mesh="base_link_smoke" material="smoke"/>
+      <geom class="visual" mesh="base_link_actuator" material="actuator"/>
+      <geom class="visual" mesh="base_link_sensor" material="sensor"/>
+      <geom class="visual" mesh="base_link_dark_aluminium" material="dark_aluminium"/>
+      <geom class="visual" mesh="base_link_board" material="board"/>
+      <geom class="visual" mesh="base_link_chip" material="chip"/>
+      <geom class="visual" mesh="base_link_computer" material="computer"/>
+      <geom class="collision" type="cylinder" pos="0 0 0.017" size="0.162 0.038"/>
+      <site name="imu" pos="0 0 0.015" size="0.004" group="4"/>
+      <site name="cliff_left" pos="0.0725 0.125574 -0.033" zaxis="0 0 -1" size="0.003" group="4"/>
+      <site name="cliff_front_left" pos="0.136255 0.0495929 -0.033" zaxis="0 0 -1" size="0.003" group="4"/>
+      <site name="cliff_front_right" pos="0.136255 -0.0495929 -0.033" zaxis="0 0 -1" size="0.003" group="4"/>
+      <site name="cliff_right" pos="0.0725 -0.125574 -0.033" zaxis="0 0 -1" size="0.003" group="4"/>
+      <body name="bumper" pos="0.166 0 0.013">
+        <joint name="bumper_joint" type="slide" axis="-1 0 0" range="0 0.004" damping="2" stiffness="400" actuatorfrcrange="-20 20"/>
+        <inertial pos="-0.0600021 0 0" mass="0.22" fullinertia="0.00310809 0.000636268 0.00362937 0 0 0"/>
+        <geom class="visual" mesh="bumper_graphite" material="graphite"/>
+        <geom class="collision" type="box" pos="-0.12433 -0.155514 0" size="0.0445 0.005 0.028" euler="0 0 0.261799"/>
+        <geom class="collision" type="box" pos="-0.0521558 -0.113844 0" size="0.0445 0.005 0.028" euler="0 0 0.785398"/>
+        <geom class="collision" type="box" pos="-0.0104859 -0.0416699 0" size="0.0445 0.005 0.028" euler="0 0 1.309"/>
+        <geom class="collision" type="box" pos="-0.0104859 0.0416699 0" size="0.0445 0.005 0.028" euler="0 0 1.8326"/>
+        <geom class="collision" type="box" pos="-0.0521558 0.113844 0" size="0.0445 0.005 0.028" euler="0 0 2.35619"/>
+        <geom class="collision" type="box" pos="-0.12433 0.155514 0" size="0.0445 0.005 0.028" euler="0 0 2.87979"/>
+      </body>
+      <body name="lidar" pos="-0.045 0 0.078">
+        <inertial pos="0 0 -0.00326262" mass="0.09" fullinertia="4.13889e-05 4.13889e-05 6.84245e-05 0 0 0"/>
+        <geom class="visual" mesh="lidar_smoke" material="smoke"/>
+        <geom class="visual" mesh="lidar_graphite" material="graphite"/>
+        <geom class="visual" mesh="lidar_sensor" material="sensor"/>
+        <geom class="collision" type="cylinder" pos="0 0 -0.003" size="0.042 0.016"/>
+      </body>
+      <body name="wheel_left" pos="0 0.128 0">
+        <joint name="wheel_left_joint" axis="0 1 0" damping="0.001" armature="0.0005" actuatorfrcrange="-0.6 0.6"/>
+        <inertial pos="0 0 0" mass="0.07" fullinertia="2.07484e-05 3.57906e-05 2.07484e-05 0 0 0"/>
+        <geom class="visual" mesh="wheel_left_actuator" material="actuator"/>
+        <geom class="visual" mesh="wheel_left_rubber" material="rubber"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.035 0.011" zaxis="0 1 0"/>
+      </body>
+      <body name="wheel_right" pos="0 -0.128 0">
+        <joint name="wheel_right_joint" axis="0 1 0" damping="0.001" armature="0.0005" actuatorfrcrange="-0.6 0.6"/>
+        <inertial pos="0 0 0" mass="0.07" fullinertia="2.07484e-05 3.57906e-05 2.07484e-05 0 0 0"/>
+        <geom class="visual" mesh="wheel_right_actuator" material="actuator"/>
+        <geom class="visual" mesh="wheel_right_rubber" material="rubber"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.035 0.011" zaxis="0 1 0"/>
+      </body>
+      <body name="caster" pos="0.125 0 -0.024">
+        <inertial pos="0 -3.82482e-09 0" mass="0.02" fullinertia="9.63863e-07 9.63863e-07 9.6249e-07 0 0 0"/>
+        <geom class="visual" mesh="caster_steel" material="steel"/>
+        <geom class="collision" type="sphere" pos="0 0 0" size="0.011" priority="1" condim="1"/>
+      </body>
+      <body name="main_brush" pos="0.06 0 -0.019">
+        <joint name="main_brush_joint" axis="0 1 0" damping="0.0001" actuatorfrcrange="-0.1 0.1"/>
+        <inertial pos="0 0 0" mass="0.06" fullinertia="0.000117708 1.0415e-05 0.000117708 0 0 0"/>
+        <geom class="visual" mesh="main_brush_rubber" material="rubber"/>
+        <geom class="visual" mesh="main_brush_graphite" material="graphite"/>
+      </body>
+      <body name="side_brush" pos="0.105 0.105 -0.027">
+        <joint name="side_brush_joint" axis="0 0 1" damping="1e-05" actuatorfrcrange="-0.05 0.05"/>
+        <inertial pos="1.65032e-09 0 -0.000889447" mass="0.01" fullinertia="1.66194e-06 1.66195e-06 3.13747e-06 0 0 0"/>
+        <geom class="visual" mesh="side_brush_white" material="white"/>
+        <geom class="visual" mesh="side_brush_actuator" material="actuator"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="wheel_left" joint="wheel_left_joint" kv="0.1" ctrlrange="-20 20" forcerange="-0.6 0.6"/>
+    <velocity name="wheel_right" joint="wheel_right_joint" kv="0.1" ctrlrange="-20 20" forcerange="-0.6 0.6"/>
+    <velocity name="main_brush" joint="main_brush_joint" kv="0.001" ctrlrange="-150 150" forcerange="-0.1 0.1"/>
+    <velocity name="side_brush" joint="side_brush_joint" kv="0.0005" ctrlrange="-30 30" forcerange="-0.05 0.05"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="encoder_left" joint="wheel_left_joint"/>
+    <jointpos name="encoder_right" joint="wheel_right_joint"/>
+    <jointpos name="bumper" joint="bumper_joint"/>
+    <gyro name="gyro" site="imu"/>
+    <rangefinder name="cliff_left" site="cliff_left"/>
+    <rangefinder name="cliff_front_left" site="cliff_front_left"/>
+    <rangefinder name="cliff_front_right" site="cliff_front_right"/>
+    <rangefinder name="cliff_right" site="cliff_right"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,69 @@
+<!-- Robotics from the Ground Up (Robotics Loop): the 2-link arm. Lengths in m, angles in rad, masses in kg. -->
+<mujoco model="arm2r">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures"/>
+
+  <default>
+    <default class="visual"><geom type="mesh" contype="0" conaffinity="0" group="2"/></default>
+    <default class="collision"><geom group="3"/></default>
+  </default>
+
+  <asset>
+    <texture name="graphite" type="2d" file="graphite.png"/>
+    <material name="graphite" texture="graphite" specular="0.35" shininess="0.4"/>
+    <texture name="aluminium" type="2d" file="aluminium.png"/>
+    <material name="aluminium" texture="aluminium" specular="0.8" shininess="0.6" reflectance="0.05"/>
+    <texture name="dark_aluminium" type="2d" file="dark_aluminium.png"/>
+    <material name="dark_aluminium" texture="dark_aluminium" specular="0.7" shininess="0.6" reflectance="0.05"/>
+    <texture name="actuator" type="2d" file="actuator.png"/>
+    <material name="actuator" texture="actuator" specular="0.7" shininess="0.7" reflectance="0.05"/>
+    <material name="sensor" rgba="0.337 0.706 0.914 1" specular="0.3" shininess="0.5" emission="0.6"/>
+    <mesh file="stand_graphite.obj"/>
+    <mesh file="stand_dark_aluminium.obj"/>
+    <mesh file="link_1_aluminium.obj"/>
+    <mesh file="link_1_actuator.obj"/>
+    <mesh file="link_2_aluminium.obj"/>
+    <mesh file="link_2_actuator.obj"/>
+    <mesh file="link_2_sensor.obj"/>
+  </asset>
+
+  <worldbody>
+    <body name="stand">
+      <inertial pos="0 0 0.0676143" mass="5" fullinertia="0.0353515 0.0353515 0.0243828 0 0 0"/>
+      <geom class="visual" mesh="stand_graphite" material="graphite"/>
+      <geom class="visual" mesh="stand_dark_aluminium" material="dark_aluminium"/>
+      <geom class="collision" type="box" pos="0 0 0.03" size="0.1 0.1 0.03"/>
+      <geom class="collision" type="box" pos="0 0 0.13" size="0.035 0.035 0.07"/>
+      <body name="link_1" pos="0 -0.06 0.25">
+        <joint name="joint_1" axis="0 -1 0" range="-0.7 3.84159" damping="0.05" frictionloss="0.02" armature="0.01" actuatorfrcrange="-12 12"/>
+        <inertial pos="0.0944444 -0.0222222 0" mass="0.9" fullinertia="0.000786361 0.0116328 0.0118633 0.00151111 0 0"/>
+        <geom class="visual" mesh="link_1_aluminium" material="aluminium"/>
+        <geom class="visual" mesh="link_1_actuator" material="actuator"/>
+        <geom class="collision" type="cylinder" pos="0 0 0" size="0.045 0.03" zaxis="0 1 0"/>
+        <geom class="collision" type="box" pos="0.17 -0.04 0" size="0.17 0.015 0.0225"/>
+        <body name="link_2" pos="0.34 -0.04 0">
+          <joint name="joint_2" axis="0 -1 0" range="-2.8 2.8" damping="0.03" frictionloss="0.01" armature="0.005" actuatorfrcrange="-6 6"/>
+          <inertial pos="0.0835088 -0.0168421 0" mass="0.57" fullinertia="0.000296646 0.00558776 0.00567563 0.000626316 0 0"/>
+          <geom class="visual" mesh="link_2_aluminium" material="aluminium"/>
+          <geom class="visual" mesh="link_2_actuator" material="actuator"/>
+          <geom class="visual" mesh="link_2_sensor" material="sensor"/>
+          <geom class="collision" type="cylinder" pos="0 0 0" size="0.035 0.025" zaxis="0 1 0"/>
+          <geom class="collision" type="box" pos="0.14 -0.03 0" size="0.14 0.0125 0.0175"/>
+          <geom class="collision" type="cylinder" pos="0.28 -0.03 0" size="0.01 0.025" zaxis="1 0 0"/>
+          <site name="tip" pos="0.305 -0.03 0" size="0.005" group="4"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="joint_1" joint="joint_1" ctrlrange="-12 12"/>
+    <motor name="joint_2" joint="joint_2" ctrlrange="-6 6"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="angle_1" joint="joint_1"/>
+    <jointvel name="speed_1" joint="joint_1"/>
+    <jointpos name="angle_2" joint="joint_2"/>
+    <jointvel name="speed_2" joint="joint_2"/>
+  </sensor>
+</mujoco>

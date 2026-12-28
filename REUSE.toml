@@ -15,3 +15,9 @@ SPDX-License-Identifier = "MIT"
 path = ["**.md", "**.png", "**.jpg", "**.svg", "**.pdf"]
 SPDX-FileCopyrightText = "2026 Jorge Vilchis (Robotics Loop)"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# The color textures of the robot models belong to the code
+[[annotations]]
+path = "software/common/rfgu/robots/**.png"
+SPDX-FileCopyrightText = "2026 Jorge Vilchis (Robotics Loop)"
+SPDX-License-Identifier = "MIT"

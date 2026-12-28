@@ -22,6 +22,7 @@ You need no robot. Everything runs on your computer, in Python.
 | **0.3** Models, Approximations and Error | [English](https://youtu.be/NZDtiRw9860) · [Español](https://youtu.be/xAj4pPFZxdg) | [the code](software/s00-orientation/e03-models-approximations-and-error/) |
 | **0.4** The Mathematics of Robotics | [English](https://youtu.be/ENmY1C1b1TU) · [Español](https://youtu.be/tiHI9Op-D-Y) | [the code](software/s00-orientation/e04-the-mathematics-of-robotics/) |
 | **0.5** Your Robotics Toolkit | [English](https://youtu.be/homPUu0hXgQ) · [Español](https://youtu.be/MHYF0jn7n-Y) | [the code](software/s00-orientation/e05-your-robotics-toolkit/) |
+| **0.6** The Map of Physics for Robotics | [English](https://youtu.be/R1lK9b5IraA) · [Español](https://youtu.be/LR9Pq7JWr1s) | [the code](software/s00-orientation/e06-the-map-of-physics-for-robotics/) |
 
 An episode's code arrives here when its video comes out.
 

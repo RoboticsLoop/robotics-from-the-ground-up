@@ -1,0 +1,16 @@
+<!-- The arm's elbow and forearm in MJCF, the language of MuJoCo. Angles are in DEGREES unless a compiler line says otherwise. -->
+<mujoco model="elbow">
+  <worldbody>
+    <body name="forearm">
+      <joint name="joint_3" axis="0 1 0" range="-160.43 160.43" damping="1"/>
+      <inertial pos="0.0839 0.003 0" mass="2.3" diaginertia="0.00497 0.03277 0.03366"/>
+      <geom name="touch" type="box" pos="0.18 0 0" size="0.18 0.0425 0.0425"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="elbow motor" joint="joint_3" ctrlrange="-150 150"/>
+  </actuator>
+  <sensor>
+    <jointpos name="elbow encoder" joint="joint_3"/>
+  </sensor>
+</mujoco>

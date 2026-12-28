@@ -1,0 +1,52 @@
+#usda 1.0
+(
+    doc = "The arm's elbow and forearm in OpenUSD, as text. Its limits are in DEGREES; its lengths in the unit that metersPerUnit names."
+    defaultPrim = "elbow"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "elbow" (
+    prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+)
+{
+    def Xform "upper_arm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI"]
+    )
+    {
+    }
+
+    def PhysicsFixedJoint "fixed"
+    {
+        rel physics:body1 = </elbow/upper_arm>
+    }
+
+    def PhysicsRevoluteJoint "joint_3"
+    {
+        rel physics:body0 = </elbow/upper_arm>
+        rel physics:body1 = </elbow/forearm>
+        uniform token physics:axis = "Y"
+        float physics:lowerLimit = -160.43
+        float physics:upperLimit = 160.43
+    }
+
+    def Xform "forearm" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 2.3
+        point3f physics:centerOfMass = (0.0839, 0.003, 0)
+        float3 physics:diagonalInertia = (0.00497, 0.03277, 0.03366)
+
+        def Cube "touch" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            float3 xformOp:scale = (0.36, 0.085, 0.085)
+            double3 xformOp:translate = (0.18, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}

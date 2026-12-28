@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- The arm's elbow and forearm in SDF, the language of Gazebo. Lengths in m, angles in rad, masses in kg. -->
+<sdf version="1.11">
+  <model name="elbow">
+    <link name="upper_arm"/>
+    <joint name="fixed" type="fixed"><parent>world</parent><child>upper_arm</child></joint>
+    <joint name="joint_3" type="revolute">
+      <parent>upper_arm</parent>
+      <child>forearm</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-2.8</lower><upper>2.8</upper><effort>150</effort><velocity>3.14</velocity></limit>
+        <dynamics><damping>1</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="forearm">
+      <inertial>
+        <pose>0.0839 0.003 0 0 0 0</pose>
+        <mass>2.3</mass>
+        <inertia><ixx>0.00497</ixx><iyy>0.03277</iyy><izz>0.03366</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <collision name="touch">
+        <pose>0.18 0 0 0 0 0</pose>
+        <geometry><box><size>0.36 0.085 0.085</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

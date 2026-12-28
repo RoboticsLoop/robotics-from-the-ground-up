@@ -24,6 +24,7 @@ You need no robot. Everything runs on your computer, in Python.
 | **0.5** Your Robotics Toolkit | [English](https://youtu.be/homPUu0hXgQ) · [Español](https://youtu.be/MHYF0jn7n-Y) | [the code](software/s00-orientation/e05-your-robotics-toolkit/) |
 | **0.6** The Map of Physics for Robotics | [English](https://youtu.be/R1lK9b5IraA) · [Español](https://youtu.be/LR9Pq7JWr1s) | [the code](software/s00-orientation/e06-the-map-of-physics-for-robotics/) |
 | **0.7** Robot Simulators: From CAD Files to Digital Twins | [English](https://youtu.be/GFMoZeCfcOU) · [Español](https://youtu.be/elF6ouag898) | [the code](software/s00-orientation/e07-robot-simulators-from-cad-files-to-digital-twins/) |
+| **0.9** If AI Can Drive the Robot, Why Learn the Fundamentals? | [English](https://youtu.be/Twj-ePdmyeE) · [Español](https://youtu.be/qGX9DKEMCLo) | [the code](software/s00-orientation/e09-if-ai-can-drive-the-robot-why-learn-the-fundamentals/) |
 
 An episode's code arrives here when its video comes out.
 

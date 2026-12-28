@@ -54,10 +54,11 @@ def run(axis, a, b, c, turns, tilt, t_end, dt):
 def report(r, p):
     print(f"spin about the {p.axis} axis, {p.turns:g} turns a second, {p.tilt:g} deg off")
     if len(r["flips"]):
-        print(f"it turns over at t = {', '.join(f'{x:.2f}' for x in r['flips'][:6])} s")
+        more = ", and so on" if len(r["flips"]) > 6 else ""
+        print(f"it turns over at t = {', '.join(f'{x:.2f}' for x in r['flips'][:6])} s{more}")
     else:
         off = np.degrees(np.arccos(np.clip(np.abs(r["w"][:, r["i"]]) / np.linalg.norm(r["w"], axis=1), -1, 1))).max()
-        print(f"it never turns over: at most {off:.1f} deg between the spin and the axis")
+        print(f"it doesn't turn over in these {p.t_end:g} s: at most {off:.1f} deg between the spin and the axis")
     print(f"energy changes by {np.ptp(r['K']) / r['K'][0]:.1e}, angular momentum by "
           f"{np.linalg.norm(r['L'] - r['L'][0], axis=1).max() / np.linalg.norm(r['L'][0]):.1e} (both should be 0)")
 
@@ -93,7 +94,7 @@ EXPERIMENT = Experiment(
         ("--axis smallest", "about the long axis: steady"),
         ("--axis largest", "about the short axis, as a frisbee: steady"),
         ("--tilt 0.01", "a hundred times more careful: it flips all the same, only later"),
-        ("--b 0.24", "two equal sides: there is no middle axis any more"),
+        ("--b 0.24", "two equal sides: there is no middle axis any more, and the box doesn't flip, it only drifts slowly"),
     ],
 )
 

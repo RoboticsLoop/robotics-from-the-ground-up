@@ -114,16 +114,16 @@ too hot, and a picture made of single photons.
 | `python middle_axis.py --axis smallest` | about the long axis: steady |
 | `python middle_axis.py --axis largest` | about the short axis, as a frisbee: steady |
 | `python middle_axis.py --tilt 0.01` | a hundred times more careful: it flips all the same, only later |
-| `python middle_axis.py --b 0.24` | two equal sides: there is no middle axis any more |
+| `python middle_axis.py --b 0.24` | two equal sides: there is no middle axis any more, and the box doesn't flip, it only drifts slowly |
 
-**motor_heating.py**: Three times the torque, but not for long
+**motor_heating.py**: More than the rated torque, but not for long
 
 | Try | What to look for |
 |---|---|
-| `python motor_heating.py --before 0.9` | a joint that has worked near its rating: a few seconds are left |
-| `python motor_heating.py --torque 1 --t_end 7200 --dt 0.5` | the rated torque: two hours, and the limit is only just reached |
-| `python motor_heating.py --R_ha 2.5 --torque 1.4 --t_end 7200 --dt 0.5` | bolted to a metal arm, the housing cools better: more torque, forever |
-| `python motor_heating.py --torque 5` | five times: a blink |
+| `python motor_heating.py --before 0.9` | a joint that has worked near its rating: only a few seconds are left |
+| `python motor_heating.py --torque 1 --t_end 7200 --dt 0.5` | the rated torque: two hours, and the winding is still within its limit |
+| `python motor_heating.py --R_ha 2.5 --torque 1 --t_end 7200 --dt 0.5` | bolted to a metal arm, the motor gets rid of twice the heat: its rated torque itself is half as large again |
+| `python motor_heating.py --torque 5` | five times: only 9 seconds, and the housing has hardly noticed |
 
 **photon_counting.py**: Counting photons: why dark pictures are grainy
 

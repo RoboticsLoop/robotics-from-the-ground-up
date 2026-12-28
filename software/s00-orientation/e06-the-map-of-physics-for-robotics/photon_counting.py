@@ -49,7 +49,7 @@ def plot(fig, r, p):
     ax[0].imshow(r["s"], cmap="gray", vmin=0)
     ax[0].set_title("the scene")
     ax[1].imshow(r["c"], cmap="gray", vmin=0, vmax=1.3 * p.photons * p.bin**2)
-    ax[1].set_title(f"{p.photons:g} photons for a white pixel")
+    ax[1].set_title(f"photons expected in a white pixel: {p.photons * p.bin**2:g}")
     for a in ax:
         a.set_axis_off()
 

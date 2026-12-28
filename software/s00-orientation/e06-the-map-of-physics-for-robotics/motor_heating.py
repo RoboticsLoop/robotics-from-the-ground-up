@@ -47,25 +47,29 @@ def heat(torque, before, R_wh, R_ha, tau_w, tau_h, T_max, T_air, t_end, dt):
 
 def run(torque, before, R_wh, R_ha, tau_w, tau_h, T_max, T_air, t_end, dt):
     t, X = heat(torque, before, R_wh, R_ha, tau_w, tau_h, T_max, T_air, t_end, dt)
-    hot = np.where(X[:, 0] >= T_max)[0]
-    return {"t": t, "T_w": X[:, 0], "T_h": X[:, 1], "t_hot": float(t[hot[0]]) if len(hot) else None}
+    hot = np.where(X[:, 0] > T_max + 1e-6)[0]
+    return {"t": t, "T_w": X[:, 0], "T_h": X[:, 1], "t_hot": float(t[hot[0]]) if len(hot) else None,
+            "lost": (T_max - T_air) / (R_wh + R_ha)}
 
 
 def report(r, p):
     print(f"{p.torque:g} times the rated torque, from a winding at {r['T_w'][0]:.0f} deg C")
+    print(f"the rated torque makes {r['lost']:.1f} W of heat, as much as this motor can get rid of")
     if r["t_hot"] is None:
-        print(f"after {p.t_end:g} s the winding is at {r['T_w'][-1]:.0f} deg C: still below {p.T_max:g}")
+        print(f"after {p.t_end:g} s the winding is at {r['T_w'][-1]:.0f} deg C, within its limit of {p.T_max:g}")
     else:
-        k = int(np.argmin(abs(r["t"] - r["t_hot"])))
-        print(f"the winding reaches {p.T_max:g} deg C after {r['t_hot']:.0f} s")
-        print(f"the housing is at {r['T_h'][k]:.0f} deg C then: from outside, the motor feels cool")
+        T = r["T_h"][int(np.argmin(abs(r["t"] - r["t_hot"])))]
+        feels = "cool" if T < 30 else "barely warm" if T < 42 else "hot" if T < 50 else "too hot to touch"
+        print(f"the winding reaches {p.T_max:g} deg C after {r['t_hot']:.{0 if r['t_hot'] >= 10 else 1}f} s")
+        print(f"the housing is at {T:.0f} deg C then: from outside, the motor feels {feels}")
 
 
 def plot(fig, r, p):
     ax = fig.add_subplot()
-    ax.plot(r["t"], np.minimum(r["T_w"], 2 * p.T_max), color=pl.COMMAND, label="winding")
+    ax.plot(r["t"], r["T_w"], color=pl.COMMAND, label="winding")
     ax.plot(r["t"], r["T_h"], color=pl.STATE, label="housing")
     ax.axhline(p.T_max, color=pl.TARGET, ls="--", label="limit")
+    ax.set_ylim(top=np.clip(1.05 * r["T_w"].max(), 1.1 * p.T_max, 2 * p.T_max))      # a burnt winding leaves the picture
     ax.set_xlabel("time [s]")
     ax.set_ylabel("temperature [deg C]")
     ax.legend(fontsize=8)
@@ -76,7 +80,7 @@ def verify(r, p):
 
 
 EXPERIMENT = Experiment(
-    "Three times the torque, but not for long", run, report, plot, verify=verify, figsize=(8.0, 4.4),
+    "More than the rated torque, but not for long", run, report, plot, verify=verify, figsize=(8.0, 4.4),
     params=[
         Param("torque", 3.0, 0.1, 6.0, "x rated", "the torque now"),
         Param("before", 0.0, 0.0, 1.0, "x rated", "the torque before, for a long time"),
@@ -90,10 +94,11 @@ EXPERIMENT = Experiment(
         Param("dt", 0.05, 0.01, 1.0, "s", "integration step"),
     ],
     tries=[
-        ("--before 0.9", "a joint that has worked near its rating: a few seconds are left"),
-        ("--torque 1 --t_end 7200 --dt 0.5", "the rated torque: two hours, and the limit is only just reached"),
-        ("--R_ha 2.5 --torque 1.4 --t_end 7200 --dt 0.5", "bolted to a metal arm, the housing cools better: more torque, forever"),
-        ("--torque 5", "five times: a blink"),
+        ("--before 0.9", "a joint that has worked near its rating: only a few seconds are left"),
+        ("--torque 1 --t_end 7200 --dt 0.5", "the rated torque: two hours, and the winding is still within its limit"),
+        ("--R_ha 2.5 --torque 1 --t_end 7200 --dt 0.5", "bolted to a metal arm, the motor gets rid of twice the heat: "
+                                                        "its rated torque itself is half as large again"),
+        ("--torque 5", "five times: only 9 seconds, and the housing has hardly noticed"),
     ],
 )
 

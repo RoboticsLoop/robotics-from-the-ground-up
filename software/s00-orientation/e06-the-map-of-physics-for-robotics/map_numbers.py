@@ -36,8 +36,8 @@ def newton(size, speed, load):
 
 
 def bodies(size, speed, load):
-    b, z = 0.2 * size, 0.8 * size
-    return [("torque of the load at the end of a link of 0.6 m", load * g * 0.6 * size, "N m"),
+    L, b, z = 0.6 * size, 0.2 * size, 0.8 * size
+    return [(f"torque of the load at the end of a link of {L:.3g} m", load * g * L, "N m"),
             ("inertia of two 1 kg weights at 0.1 m", 2 * 0.1**2, "kg m^2"),
             ("  and at 0.2 m", 2 * 0.2**2, "kg m^2"),
             ("hardest braking before a tall robot tips, g b / z", g * b / z, "m/s^2")]
@@ -77,10 +77,10 @@ def materials(size, speed, load):
     d, Ls = 0.010 * size, 0.5 * size
     J = np.pi * d**4 / 32
     I = np.pi * (0.006 * size) ** 4 / 64
-    return [("sag of a link of 0.6 m under the load, F L^3 / (3 E I)", 1000 * load * g * L**3 / (3 * EI), "mm"),
+    return [(f"sag of a link of {L:.3g} m under the load, F L^3 / (3 E I)", 1000 * load * g * L**3 / (3 * EI), "mm"),
             ("a tube of twice the diameter and the same weight is stiffer", 7.0, "times"),
-            ("twist of a steel shaft, 10 mm thick, 0.5 m long, by 5 N m", np.degrees(5 * Ls / (79e9 * J)), "deg"),
-            ("a steel leg, 6 mm thick and 0.6 m long, buckles at", np.pi**2 * 200e9 * I / L**2, "N"),
+            (f"twist of a steel shaft, {1000 * d:.3g} mm thick, {Ls:.3g} m long, by 5 N m", np.degrees(5 * Ls / (79e9 * J)), "deg"),
+            (f"a steel leg, {6 * size:.3g} mm thick and {L:.3g} m long, buckles at", np.pi**2 * 200e9 * I / L**2, "N"),
             ("  and half as long at", np.pi**2 * 200e9 * I / (L / 2) ** 2, "N"),
             ("stress that breaks 6061-T6 after a million cycles", fatigue(1e6), "MPa"),
             ("  of its yield stress", 100 * fatigue(1e6) / 276, "%"),
@@ -174,13 +174,12 @@ def report(r, p):
 
 def plot(fig, r, p):
     ax = fig.add_subplot()
-    base = {name: x for f in FIELDS for name, x, _ in FIELDS[f](1.0, 1.0, 4.0)}
-    now = {name: x for rows in r.values() for name, x, _ in rows}
-    names = [n for n in now if abs(now[n] / base[n] - 1) > 1e-9]
-    ax.barh([n.strip() for n in names], [now[n] / base[n] for n in names], color=pl.COMMAND)
+    pairs = [(now, was) for f in r for now, was in zip(r[f], FIELDS[f](1.0, 1.0, 4.0))]
+    moved = [(now[0].strip(), now[1] / was[1]) for now, was in pairs if abs(now[1] / was[1] - 1) > 1e-9]
+    ax.barh([name for name, _ in moved], [ratio for _, ratio in moved], color=pl.COMMAND)
     ax.axvline(1, color=pl.MODEL)
     ax.set_xlabel("now, over the episode's value")
-    if not names:
+    if not moved:
         ax.text(0.5, 0.5, "change --size, --speed or --load", transform=ax.transAxes, ha="center")
 
 

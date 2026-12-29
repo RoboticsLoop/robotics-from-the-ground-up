@@ -1,0 +1,6 @@
+link_1: 0.30   # m
+link_2: 0.30   # m
+rate: 100      # Hz
+kp: 60         # N m/rad
+kd: 4          # N m s/rad
+speed: 0.8     # rad/s
